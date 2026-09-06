@@ -18,23 +18,34 @@ Backend-розробник (Python, ~2.5 роки), React знаю базово.
   не як лекція наперед.
 
 ## Стек
-- React + Vite + TypeScript, без бекенду
+- Frontend: React + Vite + TypeScript
 - Tailwind CSS (з самого етапу 1, рішення прийняте одразу, порівняння з CSS Modules не проводили)
+- Backend: Python + FastAPI
+- БД: PostgreSQL (SQLAlchemy/SQLModel)
+- Auth: тільки для власника (адмінка), без реєстрації клієнтів — один адмін-юзер, захищені /admin-роути
 
 ## CSS / Tailwind — окремий виняток із правила "не пиши за мене"
 - className (Tailwind-класи) пише Claude напряму в компонентах.
 - Структуру JSX (розмітку, розбиття на компоненти, пропси) як і раніше пише користувач сам.
 - Тобто межа: JSX-структура — користувач, Tailwind className всередині неї — Claude.
+- Це правило стосується тільки фронтенд-верстки. Backend-код (FastAPI, моделі, auth) —
+  той самий принцип "не пиши за мене", що й для JSX: користувач пише, Claude рев'ює.
 
 ## Етапи
 1. Header + Hero (Tailwind)
-2. Каталог (Tailwind)
-3. Адаптивність (mobile-first) по всьому
-4. Деплой: VPS + Docker + Nginx + Let's Encrypt + GitHub Actions
+2. Каталог категорій (Tailwind, поки на хардкоджених даних)
+3. Backend: FastAPI + PostgreSQL — моделі Category/Product, CRUD API
+4. Підключити каталог на фронтенді до реального API (fetch замість хардкоджених масивів)
+5. Admin-авторизація — вхід власника (JWT або сесія), захищені admin-роути на бекенді
+6. Мінімальна admin-панель на фронтенді — форма для CRUD категорій/товарів через захищене API
+7. Адаптивність (mobile-first) по всьому фронтенду — навмисно відкладено сюди,
+   бо на момент етапів 1-2 ще немає більшості сторінок (admin-панель, реальний каталог)
+8. Деплой: VPS + Docker + Nginx + Let's Encrypt + GitHub Actions (окремі контейнери frontend/backend/postgres)
 
 ## Поточний етап
 1. ~~Створення проєкту через npm create vite@latest . -- --template react-ts~~ done
 2. ~~Tailwind підключено~~ done (@tailwindcss/vite, index.css: @import "tailwindcss")
 3. ~~Header~~ done — лого через lucide-react (Flower2), nav з переліком посилань
-4. ~~Hero~~ done — alt-текст виправлено, відомі пункти на потім: дубльований href="/products", fixed w-80 h-80 (адаптивність — етап 3)
-5. Каталог — наступний крок (етап 2)
+4. ~~Hero~~ done — alt-текст виправлено, відомі пункти на потім: дубльований href="/products", fixed w-80 h-80 (адаптивність — етап 7)
+5. ~~Каталог категорій~~ done — Category/Categories, .map() з масиву, Tailwind-грід 4 колонки
+6. Backend (етап 3) — наступний крок
