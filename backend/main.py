@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from routes.categories import router as categories_router
 from routes.health import router as health_router
 
 
@@ -12,6 +13,7 @@ def include_routes(application: FastAPI) -> None:
         application: FastApi instance.
     """
     application.include_router(health_router)
+    application.include_router(categories_router)
 
 
 def add_middlewares(application: FastAPI) -> None:
