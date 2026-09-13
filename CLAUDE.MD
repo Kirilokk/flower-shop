@@ -48,4 +48,9 @@ Backend-розробник (Python, ~2.5 роки), React знаю базово.
 3. ~~Header~~ done — лого через lucide-react (Flower2), nav з переліком посилань
 4. ~~Hero~~ done — alt-текст виправлено, відомі пункти на потім: дубльований href="/products", fixed w-80 h-80 (адаптивність — етап 7)
 5. ~~Каталог категорій~~ done — Category/Categories, .map() з масиву, Tailwind-грід 4 колонки
-6. Backend (етап 3) — наступний крок
+6. ~~Backend (етап 3)~~ done — FastAPI + SQLModel + Postgres (async engine через psycopg3),
+   модель Category, GET/POST/PUT `/categories`, Alembic-міграція застосована, Dockerfile
+   (без Atlas/build-essential — не потрібні, psycopg[binary] дає готові wheels)
+7. ~~Каталог на фронтенді через fetch до API (етап 4)~~ done — useState + useEffect(async),
+   CategoryType (не плутати з компонентом Category), .catch() на fetch, перевірено в браузері
+8. Admin-авторизація (етап 5) — наступний крок
