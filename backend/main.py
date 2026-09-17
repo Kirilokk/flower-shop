@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routes.categories import router as categories_router
 from routes.health import router as health_router
+from routes.access import router as access_router
 
 
 def include_routes(application: FastAPI) -> None:
@@ -14,6 +15,7 @@ def include_routes(application: FastAPI) -> None:
     """
     application.include_router(health_router)
     application.include_router(categories_router)
+    application.include_router(access_router)
 
 
 def add_middlewares(application: FastAPI) -> None:
@@ -26,7 +28,7 @@ def add_middlewares(application: FastAPI) -> None:
     application.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "OPTIONS", "PUT", "DELETE"],
         allow_headers=["*"],
     )
 

@@ -53,4 +53,7 @@ Backend-розробник (Python, ~2.5 роки), React знаю базово.
    (без Atlas/build-essential — не потрібні, psycopg[binary] дає готові wheels)
 7. ~~Каталог на фронтенді через fetch до API (етап 4)~~ done — useState + useEffect(async),
    CategoryType (не плутати з компонентом Category), .catch() на fetch, перевірено в браузері
-8. Admin-авторизація (етап 5) — наступний крок
+8. ~~Admin-авторизація (етап 5)~~ done — JWT (pyjwt), один admin-пароль у `.env` (plain text,
+   свідомий вибір), `POST /admin/login` видає токен, `get_current_admin` (HTTPBearer) захищає
+   `POST`/`PUT /categories`, `GET` лишається публічним; методичка в `backend/docs/jwt-auth-guide.md`
+9. Admin-панель на фронтенді (етап 6) — наступний крок
