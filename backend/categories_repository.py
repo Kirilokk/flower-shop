@@ -9,13 +9,6 @@ async def get_categories_data(session: AsyncSession) -> list[Category]:
     return result.all()
 
 
-async def _save(session: AsyncSession, category: Category) -> Category:
-    session.add(category)
-    await session.commit()
-    await session.refresh(category)
-    return category
-
-
 async def update_category_data(
     session: AsyncSession, category_id: int, name: str
 ) -> Category | None:
@@ -28,3 +21,19 @@ async def update_category_data(
 
 async def create_category_data(session: AsyncSession, name: str) -> Category:
     return await _save(session, Category(name=name))
+
+async def delete_category_data(session: AsyncSession, category_id: int) -> bool:
+    category = await session.get(Category, category_id)
+    if category is None:
+        return False
+
+    await session.delete(category)
+    await session.commit()
+    return True
+
+
+async def _save(session: AsyncSession, category: Category) -> Category:
+    session.add(category)
+    await session.commit()
+    await session.refresh(category)
+    return category

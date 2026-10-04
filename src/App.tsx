@@ -7,7 +7,7 @@ function App() {
   const isAdminRoute = window.location.pathname === '/admin'
 
   if (isAdminRoute) {
-    return <AdminApp /> // весь admin-функціонал (token/LoginForm/AdminPanel) — ОКРЕМО
+    return <AdminApp />
   }
 
   return (

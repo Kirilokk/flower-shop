@@ -7,8 +7,13 @@ function AdminApp() {
     localStorage.getItem('token'),
   )
 
+  function handleLogout() {
+    localStorage.removeItem('token')
+    setToken(null)
+  }
+
   return token ? (
-    <AdminPanel token={token} />
+    <AdminPanel token={token} onLogout={handleLogout} />
   ) : (
     <LoginForm onLoginSuccess={() => setToken(localStorage.getItem('token'))} />
   )

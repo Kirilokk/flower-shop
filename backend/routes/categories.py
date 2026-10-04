@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel.ext.asyncio.session import AsyncSession
 from starlette import status
 
-from categories_repository import create_category_data, get_categories_data, update_category_data
+from categories_repository import create_category_data, get_categories_data, update_category_data, delete_category_data
 from db import get_session
 from dependencies import get_current_admin
 from models import Category
@@ -37,3 +37,12 @@ async def create_category(
     request: CategoryRequest, session: Annotated[AsyncSession, Depends(get_session)]
 ) -> Category:
     return await create_category_data(session=session, name=request.name)
+
+
+@router.delete("/categories/{category_id}", status_code=status.HTTP_204_NO_CONTENT,  dependencies=[Depends(get_current_admin)])
+async def create_category(
+    category_id: int, session: Annotated[AsyncSession, Depends(get_session)]
+) -> None:
+    deleted = await delete_category_data(session=session, category_id=category_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Category not found")
