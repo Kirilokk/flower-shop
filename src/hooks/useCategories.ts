@@ -9,7 +9,7 @@ export function useCategories() {
   const [categories, setCategories] = useState<CategoryType[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
-  
+
   const reload = useCallback(async () => {
     try {
       setLoading(true)

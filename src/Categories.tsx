@@ -23,13 +23,12 @@ function Categories() {
     )
   }
 
-    if (categories.length === 0)
+  if (categories.length === 0)
     return (
       <p className="px-6 py-16 text-center text-gray-500">
         Категорій поки немає
       </p>
     )
-
 
   return (
     <section className="px-6 py-16">
