@@ -10,8 +10,8 @@ interface AdminPanelProps {
 }
 
 function AdminPanel({ token, onLogout }: AdminPanelProps) {
-  const { categories, reload } = useCategories()
-  const [error, setError] = useState<string | null>(null)
+  const { categories, loading, error, reload } = useCategories()
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const [name, setName] = useState('')
 
@@ -27,7 +27,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       )
       reload()
     } catch {
-      setError('Не вдалось видалити категорію')
+      setDeleteError('Не вдалось видалити категорію')
     }
   }
 
@@ -43,8 +43,49 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       setName('')
       reload()
     } catch {
-      setError('Не вдалося створити категорію')
+      setDeleteError('Не вдалося створити категорію')
     }
+  }
+
+  function renderCategories() {
+    if (loading)
+      return (
+        <p className="px-6 py-16 text-center text-gray-500">Завантаження...</p>
+      )
+
+    if (error) {
+      return (
+        <div className="flex flex-col items-center gap-4 px-6 py-16 text-center">
+          <p>{error}</p>
+          <button
+            onClick={reload}
+            className="bg-green-600 text-white px-6 py-3 rounded-md font-medium hover:bg-green-700"
+          >
+            Спробувати ще раз
+          </button>
+        </div>
+      )
+    }
+
+    if (categories.length === 0)
+      return <p className="text-center text-gray-500">Категорій поки немає</p>
+
+    return (
+      <ul className="grid grid-cols-4 gap-6 list-none">
+        {categories.map((category) => (
+          <li key={category.id} className="group relative">
+            <Category name={category.name} />
+            <button
+              onClick={() => handleDelete(category.id)}
+              aria-label={`Видалити категорію ${category.name}`}
+              className="absolute top-2 right-2 rounded-full p-1.5 text-gray-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
   }
 
   return (
@@ -63,23 +104,8 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
           Додати категорію
         </button>
       </form>
-      <p>{error}</p>
-      <section>
-        <ul className="grid grid-cols-4 gap-6 list-none">
-          {categories.map((category) => (
-            <li key={category.id} className="group relative">
-              <Category name={category.name} />
-              <button
-                onClick={() => handleDelete(category.id)}
-                aria-label={`Видалити категорію ${category.name}`}
-                className="absolute top-2 right-2 rounded-full p-1.5 text-gray-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p>{deleteError}</p>
+      <section>{renderCategories()}</section>
     </div>
   )
 }
