@@ -7,14 +7,24 @@ interface CategoryType {
 
 export function useCategories() {
   const [categories, setCategories] = useState<CategoryType[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string | null>(null)
 
   const reload = useCallback(async () => {
     try {
+      setLoading(true)
+      setError(null)
+
       const res = await fetch('http://localhost:8000/categories')
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
       setCategories(json)
-    } catch (error) {
-      console.error('Failed to fetch categories:', error)
+    } catch (err) {
+      setError('Не вдалось завантажити категорії')
+      console.error('Failed to fetch categories:', err)
+    } finally {
+      setLoading(false)
     }
   }, [])
 
@@ -23,5 +33,5 @@ export function useCategories() {
     reload()
   }, [reload])
 
-  return { categories, reload }
+  return { categories, loading, error, reload }
 }
