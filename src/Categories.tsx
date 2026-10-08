@@ -23,11 +23,16 @@ function Categories() {
     )
   }
 
+    if (categories.length === 0)
+    return (
+      <p className="px-6 py-16 text-center text-gray-500">
+        Категорій поки немає
+      </p>
+    )
+
+
   return (
     <section className="px-6 py-16">
-      {categories.length === 0 && (
-        <p className="text-center text-gray-500">Категорій поки немає</p>
-      )}
       <ul className="grid grid-cols-4 gap-6 list-none">
         {categories.map((category) => (
           <li key={category.id}>
