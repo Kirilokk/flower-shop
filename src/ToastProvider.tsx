@@ -1,0 +1,30 @@
+import { useCallback, useState, type ReactNode } from 'react'
+import { ToastContext, type Toast, type ToastType } from './ToastContext'
+import ToastItem from './ToastItem'
+
+function ToastProvider({ children }: { children: ReactNode }) {
+  const [toasts, setToasts] = useState<Toast[]>([])
+
+  function showToast(type: ToastType, text: string) {
+    const toast: Toast = { id: crypto.randomUUID(), type, text }
+    setToasts((prev) => [...prev, toast])
+  }
+
+  const dismiss = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id))
+  }, [])
+
+  return (
+    <ToastContext.Provider value={{ showToast }}>
+      {children}
+
+      <div className="fixed bottom-6 right-6 z-50 flex w-96 flex-col gap-4">
+        {toasts.map((toast) => (
+          <ToastItem key={toast.id} toast={toast} dismiss={dismiss} />
+        ))}
+      </div>
+    </ToastContext.Provider>
+  )
+}
+
+export default ToastProvider

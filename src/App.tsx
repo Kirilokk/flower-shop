@@ -2,20 +2,23 @@ import Header from './Header'
 import Hero from './Hero'
 import Products from './Categories'
 import AdminApp from './AdminApp'
+import ToastProvider from './ToastProvider'
 
 function App() {
   const isAdminRoute = window.location.pathname === '/admin'
 
-  if (isAdminRoute) {
-    return <AdminApp />
-  }
-
   return (
-    <>
-      <Header />
-      <Hero />
-      <Products />
-    </>
+    <ToastProvider>
+      {isAdminRoute ? (
+        <AdminApp />
+      ) : (
+        <>
+          <Header />
+          <Hero />
+          <Products />
+        </>
+      )}
+    </ToastProvider>
   )
 }
 

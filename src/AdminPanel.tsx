@@ -3,6 +3,7 @@ import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
 import { authFetch } from './api'
+import useToast from './hooks/useToast'
 
 interface AdminPanelProps {
   token: string
@@ -11,7 +12,7 @@ interface AdminPanelProps {
 
 function AdminPanel({ token, onLogout }: AdminPanelProps) {
   const { categories, loading, error, reload } = useCategories()
-  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const { showToast } = useToast()
 
   const [name, setName] = useState('')
 
@@ -26,8 +27,9 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
         },
       )
       reload()
+      showToast('success', 'Категорію видалено!')
     } catch {
-      setDeleteError('Не вдалось видалити категорію')
+      showToast('error', 'Не вдалось видалити категорію! Спробуйте пізніше')
     }
   }
 
@@ -41,9 +43,10 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
         body: JSON.stringify({ name }),
       })
       setName('')
+      showToast('success', 'Категорію створено!')
       reload()
     } catch {
-      setDeleteError('Не вдалося створити категорію')
+      showToast('error', 'Не вдалося створити категорію! Спробуйте пізніше')
     }
   }
 
@@ -104,7 +107,6 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
           Додати категорію
         </button>
       </form>
-      <p>{deleteError}</p>
       <section>{renderCategories()}</section>
     </div>
   )
