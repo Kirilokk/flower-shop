@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
-import { authFetch } from './api'
+import { API_URL, authFetch } from './api'
 import useToast from './hooks/useToast'
 
 interface AdminPanelProps {
@@ -18,14 +18,9 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
 
   async function handleDelete(category_id: number) {
     try {
-      await authFetch(
-        `http://localhost:8000/categories/${category_id}`,
-        token,
-        onLogout,
-        {
-          method: 'DELETE',
-        },
-      )
+      await authFetch(`${API_URL}/categories/${category_id}`, token, onLogout, {
+        method: 'DELETE',
+      })
       reload()
       showToast('success', 'Категорію видалено!')
     } catch {
@@ -37,7 +32,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
     e.preventDefault()
 
     try {
-      await authFetch('http://localhost:8000/categories', token, onLogout, {
+      await authFetch(`${API_URL}/categories`, token, onLogout, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name }),

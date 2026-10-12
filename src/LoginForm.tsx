@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_URL } from './api'
 
 function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
   const [password, setPassword] = useState('')
@@ -6,7 +7,7 @@ function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
   async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
 
-    const res = await fetch('http://localhost:8000/admin/login', {
+    const res = await fetch(`${API_URL}/admin/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),

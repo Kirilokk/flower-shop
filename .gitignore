@@ -31,3 +31,4 @@ backend/.venv
 *.sw?
 *.md
 *.MD
+.env*

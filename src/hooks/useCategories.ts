@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { API_URL } from '../api'
 
 interface CategoryType {
   id: number
@@ -15,7 +16,7 @@ export function useCategories() {
       setLoading(true)
       setError(null)
 
-      const res = await fetch('http://localhost:8000/categories')
+      const res = await fetch(`${API_URL}/categories`)
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
