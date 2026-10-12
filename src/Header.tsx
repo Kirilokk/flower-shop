@@ -1,4 +1,5 @@
 import { Flower2 } from 'lucide-react'
+import { Link } from 'react-router'
 
 function Header() {
   return (
@@ -10,13 +11,13 @@ function Header() {
       <nav>
         <ul className="flex gap-6 list-none">
           <li>
-            <a href="/products">Товари</a>
+            <Link to="/products">Товари</Link>
           </li>
           <li>
-            <a href="/providers">Постачальники</a>
+            <Link to="/providers">Постачальники</Link>
           </li>
           <li>
-            <a href="/clients">Відгуки</a>
+            <Link to="/clients">Відгуки</Link>
           </li>
         </ul>
       </nav>

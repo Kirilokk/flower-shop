@@ -35,7 +35,7 @@ function Categories() {
       <ul className="grid grid-cols-4 gap-6 list-none">
         {categories.map((category) => (
           <li key={category.id}>
-            <Category name={category.name} />
+            <Category id={category.id} name={category.name} />
           </li>
         ))}
       </ul>
