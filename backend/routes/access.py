@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, UTC
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from fastapi import APIRouter, HTTPException
@@ -14,7 +14,9 @@ def login(payload: LoginRequest) -> TokenResponse:
     if payload.password != settings.jwt.admin_password:
         raise HTTPException(status_code=401, detail="Invalid password")
 
-    expires_delta = datetime.now(UTC) + timedelta(minutes=settings.jwt.access_token_expiration_minutes)
+    expires_delta = datetime.now(UTC) + timedelta(
+        minutes=settings.jwt.access_token_expiration_minutes
+    )
 
     token = jwt.encode(
         payload={"sub": "admin", "exp": expires_delta},

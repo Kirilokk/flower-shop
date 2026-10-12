@@ -1,10 +1,12 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class JWTSettings(BaseSettings):
     secret_key: str
     admin_password: str
-    algorithm: str = 'HS256'
+    algorithm: str = "HS256"
     access_token_expiration_minutes: int = 30
+
 
 class Settings(BaseSettings):
     """

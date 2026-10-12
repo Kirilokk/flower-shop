@@ -1,9 +1,9 @@
 from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import HTTPException, Security
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import jwt
+from fastapi import HTTPException, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from settings import settings
 
@@ -17,7 +17,9 @@ def get_current_admin(
             key=settings.jwt.secret_key,
             algorithms=[settings.jwt.algorithm],
         )
-    except jwt.InvalidTokenError:
-        raise HTTPException(status_code=HTTPStatus.UNAUTHORIZED, detail="Invalid or expired token")
+    except jwt.InvalidTokenError as err:
+        raise HTTPException(
+            status_code=HTTPStatus.UNAUTHORIZED, detail="Invalid or expired token"
+        ) from err
 
     return payload["sub"]
