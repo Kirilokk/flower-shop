@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { API_URL } from '../api'
 
-interface CategoryType {
+export interface CategoryType {
   id: number
   name: string
 }

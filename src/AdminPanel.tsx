@@ -72,7 +72,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       <ul className="grid grid-cols-4 gap-6 list-none">
         {categories.map((category) => (
           <li key={category.id} className="group relative">
-            <Category name={category.name} />
+            <Category id={category.id} name={category.name} />
             <button
               onClick={() => handleDelete(category.id)}
               aria-label={`Видалити категорію ${category.name}`}
