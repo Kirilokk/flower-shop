@@ -1,1 +1,22 @@
 @import 'tailwindcss';
+
+/* 404: пелюстки ромашки опадають по одній і залишаються на землі */
+@keyframes petal-fall {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  }
+}
+
+.petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petal-fall 1.2s cubic-bezier(0.5, 0, 0.9, 0.5) var(--delay)
+    forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    animation: none;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  }
+}
