@@ -4,9 +4,11 @@ const FALL_ORDER = [0, 5, 2, 8, 10, 3, 6, 11, 1, 9, 4, 7]
 const DRIFT_X = [-30, 25, -45, 40, -20, 55, -35, 30, -55, 20, -25, 45]
 const TILT = [8, -10, 12, -6, 10, -12, 6, -8, 12, -10, 8, -6]
 
+const HEAD_Y = 148
+
 const petals = Array.from({ length: 12 }, (_, i) => {
   const angle = i * 30
-  const startY = 110 - 54 * Math.cos((angle * Math.PI) / 180)
+  const startY = HEAD_Y - 54 * Math.cos((angle * Math.PI) / 180)
   const groundY = 352 + (i % 3) * 3
   return {
     angle,
@@ -55,13 +57,13 @@ function NotFoundIllustration() {
             rx="14"
             ry="34"
             strokeWidth="2"
-            transform={`translate(150 110) rotate(${petal.angle})`}
+            transform={`translate(150 ${HEAD_Y}) rotate(${petal.angle})`}
             className="fill-white stroke-gray-300"
           />
         </g>
       ))}
 
-      <g transform="translate(150 110)">
+      <g transform={`translate(150 ${HEAD_Y})`}>
         <circle
           r="32"
           strokeWidth="3"
