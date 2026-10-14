@@ -1,26 +1,21 @@
 import { Route, Routes } from 'react-router'
-import Header from './Header'
-import Hero from './Hero'
-import Products from './Categories'
 import AdminApp from './AdminApp'
 import ToastProvider from './ToastProvider'
 import CategoryPage from './CategoryPage'
+import Home from './Home'
+import Layout from './Layout'
+import NotFound from './NotFound'
 
 function App() {
   return (
     <ToastProvider>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <Header />
-              <Hero />
-              <Products />
-            </>
-          }
-        />
-        <Route path="/category/:id" element={<CategoryPage />} />
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="category/:id" element={<CategoryPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+
         <Route path="/admin" element={<AdminApp />} />
       </Routes>
     </ToastProvider>
