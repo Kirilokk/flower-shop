@@ -9,3 +9,15 @@ class Category(SQLModel, table=True):
         primary_key=True,
     )
     name: str = Field(max_length=255, nullable=False)
+
+
+class Product(SQLModel, table=True):
+    __tablename__ = "products"
+
+    id: int | None = Field(  # noqa: A003
+        default=None,
+        primary_key=True,
+    )
+    name: str = Field(max_length=255, nullable=False)
+    price: int = Field(ge=0, description='Price in the smallest currency unit')
+    category_id: int = Field(index=True, foreign_key='categories.id', ondelete='RESTRICT')
