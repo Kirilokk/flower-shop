@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class LoginRequest(BaseModel):
@@ -12,3 +12,9 @@ class TokenResponse(BaseModel):
 
 class CategoryRequest(BaseModel):
     name: str
+
+
+class ProductRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    price: int = Field(ge=0)
+    category_id: int
