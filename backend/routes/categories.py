@@ -13,6 +13,7 @@ from categories_repository import (
 )
 from db import get_session
 from dependencies import get_current_admin
+from errors import CategoryHasProducts
 from models import Category
 from schemas import CategoryRequest
 
@@ -65,6 +66,11 @@ async def create_category(
 async def delete_category(
     category_id: int, session: Annotated[AsyncSession, Depends(get_session)]
 ) -> None:
-    deleted = await delete_category_data(session=session, category_id=category_id)
-    if not deleted:
-        raise HTTPException(status_code=404, detail="Category not found")
+    try:
+        deleted = await delete_category_data(session=session, category_id=category_id)
+        if not deleted:
+            raise HTTPException(status_code=404, detail="Category not found")
+    except CategoryHasProducts as exc:
+        raise HTTPException(
+            status_code=409, detail="Cannot delete category while it has products inside"
+        ) from exc
