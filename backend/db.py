@@ -1,6 +1,7 @@
 from collections.abc import AsyncIterator
 
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlmodel import SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from settings import settings
@@ -22,3 +23,10 @@ async def get_session() -> AsyncIterator[AsyncSession]:
     """
     async with async_session() as session:
         yield session
+
+
+async def save[T: SQLModel](session: AsyncSession, obj: T) -> T:
+    session.add(obj)
+    await session.commit()
+    await session.refresh(obj)
+    return obj

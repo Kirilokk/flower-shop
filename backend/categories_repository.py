@@ -1,6 +1,7 @@
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
+from db import save
 from models import Category
 
 
@@ -20,11 +21,11 @@ async def update_category_data(
     if category is None:
         return None
     category.name = name
-    return await _save(session, category)
+    return await save(session, category)
 
 
 async def create_category_data(session: AsyncSession, name: str) -> Category:
-    return await _save(session, Category(name=name))
+    return await save(session, Category(name=name))
 
 
 async def delete_category_data(session: AsyncSession, category_id: int) -> bool:
@@ -35,10 +36,3 @@ async def delete_category_data(session: AsyncSession, category_id: int) -> bool:
     await session.delete(category)
     await session.commit()
     return True
-
-
-async def _save(session: AsyncSession, category: Category) -> Category:
-    session.add(category)
-    await session.commit()
-    await session.refresh(category)
-    return category
