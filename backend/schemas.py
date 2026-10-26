@@ -18,3 +18,8 @@ class ProductRequest(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     price: int = Field(ge=0)
     category_id: int
+
+
+class ProductUpdateRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    price: int = Field(ge=0)
