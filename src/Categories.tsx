@@ -1,5 +1,6 @@
 import Category from './Category'
 import { useCategories } from './hooks/useCategories'
+import Button from './ui/Button'
 
 function Categories() {
   const { categories, loading, error, reload } = useCategories()
@@ -13,12 +14,7 @@ function Categories() {
     return (
       <div className="flex flex-col items-center gap-4 px-6 py-16 text-center">
         <p>Помилка: {error}</p>
-        <button
-          onClick={reload}
-          className="bg-green-600 text-white px-6 py-3 rounded-md font-medium hover:bg-green-700"
-        >
-          Спробувати ще раз
-        </button>
+        <Button onClick={reload}>Спробувати ще раз</Button>
       </div>
     )
   }

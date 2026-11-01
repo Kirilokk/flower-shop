@@ -5,6 +5,8 @@ import Category from './Category'
 import { API_URL, authFetch } from './api'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
+import Button from './ui/Button'
+import Input from './ui/Input'
 
 interface AdminPanelProps {
   token: string
@@ -56,12 +58,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       return (
         <div className="flex flex-col items-center gap-4 px-6 py-16 text-center">
           <p>{error}</p>
-          <button
-            onClick={reload}
-            className="bg-green-600 text-white px-6 py-3 rounded-md font-medium hover:bg-green-700"
-          >
-            Спробувати ще раз
-          </button>
+          <Button onClick={reload}>Спробувати ще раз</Button>
         </div>
       )
     }
@@ -90,18 +87,15 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
   return (
     <div className="px-6 py-16">
       <form onSubmit={handleSubmit} className="mb-12 flex max-w-md gap-3">
-        <input
+        <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Назва категорії"
-          className="flex-1 rounded-md border border-gray-300 px-4 py-2 focus:border-green-600 focus:outline-none"
+          className="flex-1"
         />
-        <button
-          type="submit"
-          className="rounded-md bg-green-600 px-6 py-2 font-medium text-white hover:bg-green-700"
-        >
+        <Button type="submit" size="sm">
           Додати категорію
-        </button>
+        </Button>
       </form>
       <h2 className="mt-16 mb-6 text-2xl font-bold">Категорії</h2>
       <section>{renderCategories()}</section>

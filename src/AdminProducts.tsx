@@ -5,6 +5,9 @@ import useToast from './hooks/useToast'
 import { useState } from 'react'
 import ProductCard from './ProductCard'
 import type { CategoryType } from './hooks/useCategories'
+import Button from './ui/Button'
+import Input from './ui/Input'
+import { inputClassName } from './ui/inputStyles'
 
 function AdminProducts({
   token,
@@ -85,12 +88,7 @@ function AdminProducts({
       return (
         <div className="flex flex-col items-center gap-4 py-8 text-center">
           <p className="text-red-600">{productsError}</p>
-          <button
-            onClick={reload}
-            className="cursor-pointer rounded-md bg-green-700 px-6 py-3 font-medium text-white hover:bg-green-800"
-          >
-            Спробувати ще раз
-          </button>
+          <Button onClick={reload}>Спробувати ще раз</Button>
         </div>
       )
     }
@@ -125,15 +123,15 @@ function AdminProducts({
         onSubmit={handleSubmit}
         className="mb-12 flex max-w-md flex-wrap gap-3"
       >
-        <input
+        <Input
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Назва товару"
           aria-label="Назва товару"
-          className="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-green-600 focus:outline-none"
+          className="w-full"
         />
-        <input
+        <Input
           required
           value={price}
           onChange={(e) => setPrice(e.target.value)}
@@ -141,14 +139,14 @@ function AdminProducts({
           aria-label="Ціна в гривнях"
           type="text"
           inputMode="decimal"
-          className="w-28 rounded-md border border-gray-300 px-4 py-2 focus:border-green-600 focus:outline-none"
+          className="w-28"
         />
         <select
           required
           value={categoryId}
           aria-label="Категорія"
           onChange={(e) => setCategoryId(e.target.value)}
-          className="min-w-0 flex-1 rounded-md border border-gray-300 bg-white px-4 py-2 focus:border-green-600 focus:outline-none"
+          className={`${inputClassName} min-w-0 flex-1 bg-white`}
         >
           <option value="">Оберіть категорію</option>
           {categories.map((category) => (
@@ -157,13 +155,9 @@ function AdminProducts({
             </option>
           ))}
         </select>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="cursor-pointer rounded-md bg-green-600 px-6 py-2 font-medium text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button type="submit" size="sm" disabled={submitting}>
           Додати Продукт
-        </button>
+        </Button>
       </form>
       <section>{renderProducts()}</section>
     </>

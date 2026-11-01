@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import NotFoundIllustration from './NotFoundIllustration'
+import { buttonClassName } from './ui/buttonStyles'
 
 function NotFound() {
   return (
@@ -12,10 +13,7 @@ function NotFound() {
       <p className="max-w-md text-lg text-gray-500">
         Можливо, адресу введено неправильно або сторінку видалили.
       </p>
-      <Link
-        to="/"
-        className="bg-green-700 text-white px-6 py-3 rounded-md font-medium hover:bg-green-800"
-      >
+      <Link to="/" className={buttonClassName()}>
         На головну
       </Link>
     </div>
