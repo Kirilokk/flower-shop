@@ -103,8 +103,13 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
           Додати категорію
         </button>
       </form>
+      <h2 className="mt-16 mb-6 text-2xl font-bold">Категорії</h2>
       <section>{renderCategories()}</section>
-      <AdminProducts token={token} onLogout={onLogout} />
+      <AdminProducts
+        categories={categories}
+        token={token}
+        onLogout={onLogout}
+      />
     </div>
   )
 }
