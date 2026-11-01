@@ -4,6 +4,7 @@ import { useCategories } from './hooks/useCategories'
 import Category from './Category'
 import { API_URL, authFetch } from './api'
 import useToast from './hooks/useToast'
+import AdminProducts from './AdminProducts'
 
 interface AdminPanelProps {
   token: string
@@ -102,7 +103,13 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
           Додати категорію
         </button>
       </form>
+      <h2 className="mt-16 mb-6 text-2xl font-bold">Категорії</h2>
       <section>{renderCategories()}</section>
+      <AdminProducts
+        categories={categories}
+        token={token}
+        onLogout={onLogout}
+      />
     </div>
   )
 }

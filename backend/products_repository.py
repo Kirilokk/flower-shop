@@ -26,3 +26,29 @@ async def get_products(session: AsyncSession, category_id: int | None = None) ->
     result = await session.exec(query)
 
     return list(result.all())
+
+
+async def update_product(
+    session: AsyncSession, product_id: int, name: str, price: int
+) -> Product | None:
+    product = await session.get(Product, product_id)
+
+    if product is None:
+        return None
+
+    product.name = name
+    product.price = price
+
+    return await save(session, product)
+
+
+async def delete_product(session: AsyncSession, product_id: int) -> bool:
+    product = await session.get(Product, product_id)
+
+    if product is None:
+        return False
+
+    await session.delete(product)
+    await session.commit()
+
+    return True
