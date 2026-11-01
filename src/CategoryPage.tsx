@@ -3,6 +3,7 @@ import { useCategory } from './hooks/useCategory'
 import { useProducts } from './hooks/useProducts'
 import NotFound from './NotFound'
 import ProductCard from './ProductCard'
+import Button from './ui/Button'
 
 function CategoryPage() {
   const params = useParams<{ id: string }>()
@@ -48,12 +49,7 @@ function CategoryPage() {
       return (
         <div className="flex w-full flex-col items-center gap-4 py-8 text-center">
           <p className="text-red-600">{productsError}</p>
-          <button
-            onClick={reload}
-            className="cursor-pointer rounded-md bg-green-700 px-6 py-3 font-medium text-white hover:bg-green-800"
-          >
-            Спробувати ще раз
-          </button>
+          <Button onClick={reload}>Спробувати ще раз</Button>
         </div>
       )
 

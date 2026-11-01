@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { API_URL } from './api'
+import Button from './ui/Button'
+import Input from './ui/Input'
 
 function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
   const [password, setPassword] = useState('')
@@ -30,18 +32,12 @@ function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
         className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-gray-200 p-8"
       >
         <h1 className="text-center text-lg font-semibold">Вхід для адміна</h1>
-        <input
+        <Input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded-md border border-gray-300 px-4 py-2 focus:border-green-600 focus:outline-none"
         />
-        <button
-          type="submit"
-          className="rounded-md bg-green-600 px-6 py-3 font-medium text-white hover:bg-green-700"
-        >
-          Увійти
-        </button>
+        <Button type="submit">Увійти</Button>
       </form>
     </div>
   )
