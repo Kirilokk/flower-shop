@@ -33,7 +33,6 @@ function AdminProducts({
     }
   }
 
-
   function renderProducts() {
     if (productsLoading)
       return <p className="py-8 text-center text-gray-500">Завантаження...</p>
