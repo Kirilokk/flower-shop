@@ -11,7 +11,7 @@ class TokenResponse(BaseModel):
 
 
 class CategoryRequest(BaseModel):
-    name: str
+    name: str = Field(min_length=1, max_length=255)
 
 
 class ProductRequest(BaseModel):

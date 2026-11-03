@@ -8,7 +8,7 @@ class Category(SQLModel, table=True):
         default=None,
         primary_key=True,
     )
-    name: str = Field(max_length=255, nullable=False)
+    name: str = Field(unique=True, max_length=255, nullable=False)
 
 
 class Product(SQLModel, table=True):
