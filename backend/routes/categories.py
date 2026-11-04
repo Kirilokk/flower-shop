@@ -13,7 +13,7 @@ from categories_repository import (
 )
 from db import get_session
 from dependencies import get_current_admin
-from errors import CategoryHasProducts
+from errors import CategoryHasProducts, CategoryNotFound
 from models import Category
 from schemas import CategoryRequest
 
@@ -45,7 +45,7 @@ async def update_categories(
         session=session, category_id=category_id, name=request.name
     )
     if category is None:
-        raise HTTPException(status_code=404, detail="Category not found")
+        raise CategoryNotFound
     return category
 
 
@@ -68,4 +68,4 @@ async def delete_category(
 ) -> None:
     deleted = await delete_category_data(session=session, category_id=category_id)
     if not deleted:
-        raise HTTPException(status_code=404, detail="Category not found")
+        raise CategoryNotFound
