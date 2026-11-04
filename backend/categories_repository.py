@@ -1,10 +1,10 @@
-from psycopg.errors import RestrictViolation
+from psycopg.errors import RestrictViolation, UniqueViolation
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from db import save
-from errors import CategoryHasProducts
+from errors import CategoryHasProducts, CategoryIsNotUnique
 from models import Category
 
 
@@ -24,11 +24,12 @@ async def update_category_data(
     if category is None:
         return None
     category.name = name
-    return await save(session, category)
+
+    return await _save_unique_category(session, category)
 
 
 async def create_category_data(session: AsyncSession, name: str) -> Category:
-    return await save(session, Category(name=name))
+    return await _save_unique_category(session, Category(name=name))
 
 
 async def delete_category_data(session: AsyncSession, category_id: int) -> bool:
@@ -43,7 +44,16 @@ async def delete_category_data(session: AsyncSession, category_id: int) -> bool:
         await session.rollback()
         if isinstance(exc.orig, RestrictViolation):
             raise CategoryHasProducts from exc
-
         raise
 
     return True
+
+
+async def _save_unique_category(session: AsyncSession, category: Category) -> Category:
+    try:
+        return await save(session, category)
+    except IntegrityError as exc:
+        await session.rollback()
+        if isinstance(exc.orig, UniqueViolation):
+            raise CategoryIsNotUnique from exc
+        raise

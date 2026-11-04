@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
-import { API_URL, authFetch } from './api'
+import { API_URL, authFetch, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
@@ -26,8 +26,15 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       })
       reload()
       showToast('success', 'Категорію видалено!')
-    } catch {
-      showToast('error', 'Не вдалось видалити категорію! Спробуйте пізніше')
+    } catch (error) {
+      console.error('Failed to delete category:', error)
+      showToast(
+        'error',
+        getErrorMessage(
+          error,
+          'Не вдалось видалити категорію! Спробуйте пізніше',
+        ),
+      )
     }
   }
 
@@ -43,8 +50,14 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       setName('')
       showToast('success', 'Категорію створено!')
       reload()
-    } catch {
-      showToast('error', 'Не вдалося створити категорію! Спробуйте пізніше')
+    } catch (error) {
+      showToast(
+        'error',
+        getErrorMessage(
+          error,
+          'Не вдалося створити категорію! Спробуйте пізніше',
+        ),
+      )
     }
   }
 
