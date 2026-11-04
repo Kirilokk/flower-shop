@@ -1,6 +1,10 @@
+from urllib.request import Request
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.responses import JSONResponse
 
+from errors import AppError
 from routes.access import router as access_router
 from routes.categories import router as categories_router
 from routes.health import router as health_router
@@ -34,6 +38,20 @@ def add_middlewares(application: FastAPI) -> None:
         allow_headers=["*"],
     )
 
+def add_exception_handlers(application: FastAPI) -> None:
+    """
+    Add exception handlers to application.
+
+    Args:
+        application: FastApi instance.
+    """
+
+    @application.exception_handler(AppError)
+    async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": exc.detail, "code": exc.code},
+        )
 
 def get_application() -> FastAPI:
     """
@@ -46,6 +64,7 @@ def get_application() -> FastAPI:
 
     add_middlewares(application)
     include_routes(application)
+    add_exception_handlers(application)
 
     return application
 
