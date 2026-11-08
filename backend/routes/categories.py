@@ -13,7 +13,7 @@ from categories_repository import (
 )
 from db import get_session
 from dependencies import get_current_admin
-from errors import CategoryHasProducts, CategoryNotFound
+from errors import CategoryNotFound
 from models import Category
 from schemas import CategoryRequest
 

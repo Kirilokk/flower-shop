@@ -15,6 +15,11 @@ class Category(SQLModel, table=True):
 
 class Product(SQLModel, table=True):
     __tablename__ = "products"
+    __table_args__ = (
+        Index(
+            "uq_products_category_name_lower", "category_id", func.lower(text("name")), unique=True
+        ),
+    )
 
     id: int | None = Field(  # noqa: A003
         default=None,

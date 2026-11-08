@@ -1,12 +1,12 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlmodel.ext.asyncio.session import AsyncSession
 from starlette import status
 
 from db import get_session
 from dependencies import get_current_admin
-from errors import ProductNotFound
+from errors import CategoryNotFound, ProductNotFound
 from models import Product
 from products_repository import create_product, delete_product, get_products, update_product
 from schemas import ProductRequest, ProductUpdateRequest
@@ -33,7 +33,7 @@ async def create_product_endpoint(
         session=session, name=request.name, price=request.price, category_id=request.category_id
     )
     if result is None:
-        raise ProductNotFound
+        raise CategoryNotFound
 
     return result
 
@@ -63,4 +63,4 @@ async def delete_product_endpoint(
 ) -> None:
     deleted = await delete_product(session=session, product_id=product_id)
     if not deleted:
-        raise HTTPException(status_code=404, detail="Product not found")
+        raise ProductNotFound

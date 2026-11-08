@@ -38,6 +38,7 @@ def add_middlewares(application: FastAPI) -> None:
         allow_headers=["*"],
     )
 
+
 def add_exception_handlers(application: FastAPI) -> None:
     """
     Add exception handlers to application.
@@ -52,6 +53,7 @@ def add_exception_handlers(application: FastAPI) -> None:
             status_code=exc.status_code,
             content={"detail": exc.detail, "code": exc.code},
         )
+
 
 def get_application() -> FastAPI:
     """
