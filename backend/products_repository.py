@@ -1,19 +1,9 @@
 from sqlmodel import col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from db import save
+from db import save_unique
+from errors import ProductIsNotUnique
 from models import Category, Product
-
-
-async def create_product(
-    session: AsyncSession, name: str, price: int, category_id: int
-) -> Product | None:
-    category = await session.get(Category, category_id)
-
-    if category is None:
-        return None
-
-    return await save(session, Product(name=name, price=price, category_id=category_id))
 
 
 async def get_products(session: AsyncSession, category_id: int | None = None) -> list[Product]:
@@ -28,6 +18,18 @@ async def get_products(session: AsyncSession, category_id: int | None = None) ->
     return list(result.all())
 
 
+async def create_product(
+    session: AsyncSession, name: str, price: int, category_id: int
+) -> Product | None:
+    category = await session.get(Category, category_id)
+
+    if category is None:
+        return None
+
+    product = Product(name=name, price=price, category_id=category_id)
+    return await save_unique(session, product, ProductIsNotUnique)
+
+
 async def update_product(
     session: AsyncSession, product_id: int, name: str, price: int
 ) -> Product | None:
@@ -39,7 +41,7 @@ async def update_product(
     product.name = name
     product.price = price
 
-    return await save(session, product)
+    return await save_unique(session, product, ProductIsNotUnique)
 
 
 async def delete_product(session: AsyncSession, product_id: int) -> bool:
