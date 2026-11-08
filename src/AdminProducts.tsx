@@ -115,6 +115,8 @@ function AdminProducts({
     }
   }
 
+  const categoryNames = new Map(categories.map((c) => [c.id, c.name]))
+
   function renderProducts() {
     if (productsLoading)
       return <p className="py-8 text-center text-gray-500">Завантаження...</p>
@@ -137,7 +139,10 @@ function AdminProducts({
       <ul className="grid grid-cols-4 gap-6 list-none">
         {products.map((product) => (
           <li key={product.id} className="group relative">
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              categoryName={categoryNames.get(product.category_id)}
+            />
             <button
               onClick={() => handleDelete(product.id)}
               aria-label={`Видалити продукт ${product.name}`}
