@@ -1,13 +1,16 @@
 import { Trash2 } from 'lucide-react'
 import { useProducts } from './hooks/useProducts'
-import { API_URL, authFetch } from './api'
+import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
 import { useState } from 'react'
 import ProductCard from './ProductCard'
 import type { CategoryType } from './hooks/useCategories'
 import Button from './ui/Button'
+import FormField from './ui/FormField'
 import Input from './ui/Input'
 import { inputClassName } from './ui/inputStyles'
+
+type FormErrors = { name?: string; price?: string; category?: string }
 
 function AdminProducts({
   token,
@@ -31,6 +34,7 @@ function AdminProducts({
   const [price, setPrice] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [errors, setErrors] = useState<FormErrors>({})
 
   async function handleDelete(productId: number) {
     try {
@@ -44,15 +48,36 @@ function AdminProducts({
     }
   }
 
+  function clearError(field: keyof FormErrors) {
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
+  }
+
+  function validate(trimmedName: string, trimmedPrice: string): FormErrors {
+    const result: FormErrors = {}
+
+    if (!trimmedName) result.name = 'Введіть назву товару'
+    else if (trimmedName.length > 255)
+      result.name = 'Назва не може бути довшою за 255 символів'
+
+    if (!/^\d+([.,]\d{1,2})?$/.test(trimmedPrice))
+      result.price = 'Введіть ціну, наприклад 120 або 120,50'
+
+    if (!categoryId) result.category = 'Оберіть категорію'
+
+    return result
+  }
+
   async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
+    if (submitting) return
 
     const trimmedName = name.trim()
     const trimmedPrice = price.trim()
-    if (!trimmedName || !/^\d+([.,]\d{1,2})?$/.test(trimmedPrice)) {
-      showToast('error', 'Перевірте назву та ціну (наприклад, 120 або 120,50)')
-      return
-    }
+
+    const validationErrors = validate(trimmedName, trimmedPrice)
+    setErrors(validationErrors)
+    if (Object.keys(validationErrors).length > 0) return
+
     const priceInKopecks = Math.round(
       Number(trimmedPrice.replace(',', '.')) * 100,
     )
@@ -73,12 +98,24 @@ function AdminProducts({
       setCategoryId('')
       showToast('success', 'Продукт створено!')
       reload()
-    } catch {
-      showToast('error', 'Не вдалося створити продукт! Спробуйте пізніше')
+    } catch (error) {
+      // Помилка про введене значення — під поле, системна — у toast
+      switch (getErrorCode(error)) {
+        case 'product_is_not_unique':
+          setErrors({ name: getErrorMessage(error, '') })
+          break
+        case 'category_not_found':
+          setErrors({ category: getErrorMessage(error, '') })
+          break
+        default:
+          showToast('error', 'Не вдалося створити продукт! Спробуйте пізніше')
+      }
     } finally {
       setSubmitting(false)
     }
   }
+
+  const categoryNames = new Map(categories.map((c) => [c.id, c.name]))
 
   function renderProducts() {
     if (productsLoading)
@@ -102,7 +139,10 @@ function AdminProducts({
       <ul className="grid grid-cols-4 gap-6 list-none">
         {products.map((product) => (
           <li key={product.id} className="group relative">
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              categoryName={categoryNames.get(product.category_id)}
+            />
             <button
               onClick={() => handleDelete(product.id)}
               aria-label={`Видалити продукт ${product.name}`}
@@ -121,41 +161,63 @@ function AdminProducts({
       <h2 className="mt-16 mb-6 text-2xl font-bold">Продукти</h2>
       <form
         onSubmit={handleSubmit}
-        className="mb-12 flex max-w-md flex-wrap gap-3"
+        noValidate
+        className="mb-12 flex max-w-md flex-wrap items-start gap-3"
       >
-        <Input
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Назва товару"
-          aria-label="Назва товару"
-          className="w-full"
-        />
-        <Input
-          required
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          placeholder="Ціна, грн"
-          aria-label="Ціна в гривнях"
-          type="text"
-          inputMode="decimal"
-          className="w-28"
-        />
-        <select
-          required
-          value={categoryId}
-          aria-label="Категорія"
-          onChange={(e) => setCategoryId(e.target.value)}
-          className={`${inputClassName} min-w-0 flex-1 bg-white`}
+        <FormField label="Назва товару" error={errors.name} className="w-full">
+          {(field) => (
+            <Input
+              {...field}
+              required
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value)
+                clearError('name')
+              }}
+            />
+          )}
+        </FormField>
+        <FormField label="Ціна, грн" error={errors.price} className="w-28">
+          {(field) => (
+            <Input
+              {...field}
+              required
+              type="text"
+              inputMode="decimal"
+              value={price}
+              onChange={(e) => {
+                setPrice(e.target.value)
+                clearError('price')
+              }}
+            />
+          )}
+        </FormField>
+        <FormField
+          label="Категорія"
+          error={errors.category}
+          className="min-w-0 flex-1"
         >
-          <option value="">Оберіть категорію</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-        <Button type="submit" size="sm" disabled={submitting}>
+          {(field) => (
+            <select
+              {...field}
+              required
+              value={categoryId}
+              onChange={(e) => {
+                setCategoryId(e.target.value)
+                clearError('category')
+              }}
+              className={`${inputClassName} bg-white`}
+            >
+              <option value="">Оберіть категорію</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </FormField>
+        <Button type="submit" size="sm" disabled={submitting} className="mt-6">
           Додати Продукт
         </Button>
       </form>

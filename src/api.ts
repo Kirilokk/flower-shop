@@ -4,6 +4,7 @@ const ERROR_MESSAGES = new Map([
   ['category_has_products', 'Не можна видалити категорію, поки в ній є товари'],
   ['category_is_not_unique', 'Категорія з такою назвою вже існує'],
   ['category_not_found', 'Категорію не знайдено, можливо, її вже видалено'],
+  ['product_is_not_unique', 'Такий продукт у цій категорії вже існує'],
   ['product_not_found', 'Продукт не знайдено, можливо, його вже видалено'],
 ])
 
@@ -39,8 +40,11 @@ export function isTokenValid(token: string | null): boolean {
   }
 }
 
+export function getErrorCode(error: unknown): string | undefined {
+  return error instanceof Error ? error.message : undefined
+}
+
 export function getErrorMessage(error: unknown, fallback: string): string {
-  return (
-    (error instanceof Error && ERROR_MESSAGES.get(error.message)) || fallback
-  )
+  const code = getErrorCode(error)
+  return (code && ERROR_MESSAGES.get(code)) || fallback
 }

@@ -1,28 +1,45 @@
 import { useState } from 'react'
 import { API_URL } from './api'
 import Button from './ui/Button'
+import FormField from './ui/FormField'
 import Input from './ui/Input'
 
 function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
   const [password, setPassword] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
+    if (submitting) return
 
-    const res = await fetch(`${API_URL}/admin/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    })
+    setSubmitting(true)
+    setError('')
 
-    if (!res.ok) {
-      console.error('Login failed')
-      return
+    try {
+      const res = await fetch(`${API_URL}/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+
+      if (!res.ok) {
+        setError(
+          res.status === 401
+            ? 'Невірний пароль'
+            : 'Не вдалося увійти. Спробуйте пізніше',
+        )
+        return
+      }
+
+      const data = await res.json()
+      localStorage.setItem('token', data.access_token)
+      onLoginSuccess()
+    } catch {
+      setError('Немає зʼєднання з сервером')
+    } finally {
+      setSubmitting(false)
     }
-
-    const data = await res.json()
-    localStorage.setItem('token', data.access_token)
-    onLoginSuccess()
   }
 
   return (
@@ -32,12 +49,20 @@ function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
         className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-gray-200 p-8"
       >
         <h1 className="text-center text-lg font-semibold">Вхід для адміна</h1>
-        <Input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Button type="submit">Увійти</Button>
+        <FormField label="Пароль" error={error}>
+          {(field) => (
+            <Input
+              {...field}
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          )}
+        </FormField>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? 'Входимо...' : 'Увійти'}
+        </Button>
       </form>
     </div>
   )

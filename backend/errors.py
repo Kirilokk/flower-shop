@@ -24,6 +24,7 @@ class CategoryIsNotUnique(AppError):
     code = "category_is_not_unique"
     detail = "Category with the name already exists"
 
+
 class CategoryNotFound(AppError):
     """Category not found error"""
 
@@ -38,3 +39,11 @@ class ProductNotFound(AppError):
     status_code = HTTPStatus.NOT_FOUND
     code = "product_not_found"
     detail = "Product not found"
+
+
+class ProductIsNotUnique(AppError):
+    """Product is not unique error"""
+
+    status_code = HTTPStatus.CONFLICT
+    code = "product_is_not_unique"
+    detail = "Product with the name for this category already exists"
