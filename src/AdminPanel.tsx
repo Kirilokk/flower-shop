@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
-import { API_URL, authFetch, getErrorMessage } from './api'
+import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
@@ -18,6 +18,8 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
   const { showToast } = useToast()
 
   const [name, setName] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [categoryFormError, setCategoryFormError] = useState('')
 
   async function handleDelete(category_id: number) {
     try {
@@ -40,24 +42,47 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
 
   async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
+    if (submitting) return
+
+    const trimmed = name.trim()
+
+    if (!trimmed) {
+      setCategoryFormError('Введіть назву категорії')
+      return
+    }
+
+    if (trimmed.length > 255) {
+      setCategoryFormError('Назва не може бути довшою за 255 символів')
+      return
+    }
+
+    setSubmitting(true)
+    setCategoryFormError('')
 
     try {
       await authFetch(`${API_URL}/categories`, token, onLogout, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
+        body: JSON.stringify({ name: trimmed }),
       })
       setName('')
       showToast('success', 'Категорію створено!')
       reload()
     } catch (error) {
-      showToast(
-        'error',
-        getErrorMessage(
-          error,
-          'Не вдалося створити категорію! Спробуйте пізніше',
-        ),
-      )
+      // Handle form validation error, then system erorrs in toasts
+      if (getErrorCode(error) === 'category_is_not_unique') {
+        setCategoryFormError(getErrorMessage(error, ''))
+      } else {
+        showToast(
+          'error',
+          getErrorMessage(
+            error,
+            'Не вдалося створити категорію! Спробуйте пізніше',
+          ),
+        )
+      }
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -100,13 +125,39 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
   return (
     <div className="px-6 py-16">
       <form onSubmit={handleSubmit} className="mb-12 flex max-w-md gap-3">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Назва категорії"
-          className="flex-1"
-        />
-        <Button type="submit" size="sm">
+        <div className="flex flex-1 flex-col gap-1">
+          <label htmlFor="category-name" className="text-sm font-medium">
+            Назва категорії
+          </label>
+          <Input
+            id="category-name"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value)
+              setCategoryFormError('')
+            }}
+            aria-invalid={categoryFormError !== ''}
+            aria-describedby={
+              categoryFormError ? 'category-name-error' : undefined
+            }
+            className={categoryFormError ? 'border-red-500' : ''}
+          />
+          {categoryFormError && (
+            <p
+              id="category-name-error"
+              role="alert"
+              className="text-sm text-red-600"
+            >
+              {categoryFormError}
+            </p>
+          )}
+        </div>
+        <Button
+          disabled={submitting}
+          type="submit"
+          size="sm"
+          className="self-start mt-7"
+        >
           Додати категорію
         </Button>
       </form>

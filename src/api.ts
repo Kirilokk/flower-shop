@@ -39,8 +39,11 @@ export function isTokenValid(token: string | null): boolean {
   }
 }
 
+export function getErrorCode(error: unknown): string | undefined {
+  return error instanceof Error ? error.message : undefined
+}
+
 export function getErrorMessage(error: unknown, fallback: string): string {
-  return (
-    (error instanceof Error && ERROR_MESSAGES.get(error.message)) || fallback
-  )
+  const code = getErrorCode(error)
+  return (code && ERROR_MESSAGES.get(code)) || fallback
 }
