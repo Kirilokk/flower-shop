@@ -6,6 +6,7 @@ import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
+import FormField from './ui/FormField'
 import Input from './ui/Input'
 
 interface AdminPanelProps {
@@ -125,38 +126,27 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
   return (
     <div className="px-6 py-16">
       <form onSubmit={handleSubmit} className="mb-12 flex max-w-md gap-3">
-        <div className="flex flex-1 flex-col gap-1">
-          <label htmlFor="category-name" className="text-sm font-medium">
-            Назва категорії
-          </label>
-          <Input
-            id="category-name"
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value)
-              setCategoryFormError('')
-            }}
-            aria-invalid={categoryFormError !== ''}
-            aria-describedby={
-              categoryFormError ? 'category-name-error' : undefined
-            }
-            className={categoryFormError ? 'border-red-500' : ''}
-          />
-          {categoryFormError && (
-            <p
-              id="category-name-error"
-              role="alert"
-              className="text-sm text-red-600"
-            >
-              {categoryFormError}
-            </p>
+        <FormField
+          label="Назва категорії"
+          error={categoryFormError}
+          className="flex-1"
+        >
+          {(field) => (
+            <Input
+              {...field}
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value)
+                setCategoryFormError('')
+              }}
+            />
           )}
-        </div>
+        </FormField>
         <Button
           disabled={submitting}
           type="submit"
           size="sm"
-          className="self-start mt-7"
+          className="self-start mt-6"
         >
           Додати категорію
         </Button>

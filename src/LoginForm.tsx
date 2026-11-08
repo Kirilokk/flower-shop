@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { API_URL } from './api'
 import Button from './ui/Button'
+import FormField from './ui/FormField'
 import Input from './ui/Input'
 
 function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
@@ -48,30 +49,17 @@ function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
         className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-gray-200 p-8"
       >
         <h1 className="text-center text-lg font-semibold">Вхід для адміна</h1>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="text-sm font-medium">
-            Пароль
-          </label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-invalid={error !== ''}
-            aria-describedby={error ? 'password-error' : undefined}
-            className={error ? 'border-red-500' : ''}
-          />
-          {error && (
-            <p
-              id="password-error"
-              role="alert"
-              className="text-sm text-red-600"
-            >
-              {error}
-            </p>
+        <FormField label="Пароль" error={error}>
+          {(field) => (
+            <Input
+              {...field}
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           )}
-        </div>
+        </FormField>
         <Button type="submit" disabled={submitting}>
           {submitting ? 'Входимо...' : 'Увійти'}
         </Button>
