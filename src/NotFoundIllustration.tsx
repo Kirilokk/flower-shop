@@ -23,7 +23,11 @@ const petals = Array.from({ length: 12 }, (_, i) => {
 
 function NotFoundIllustration() {
   return (
-    <svg viewBox="0 0 300 380" aria-hidden="true" className="w-72 h-auto">
+    <svg
+      viewBox="0 0 300 380"
+      aria-hidden="true"
+      className="h-auto w-72 max-w-full"
+    >
       <line
         x1="20"
         y1="368"

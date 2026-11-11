@@ -9,7 +9,9 @@ function NotFound() {
       <p className="text-sm font-semibold uppercase tracking-widest text-green-700">
         Помилка 404
       </p>
-      <h1 className="text-5xl font-extrabold">Сторінку не знайдено</h1>
+      <h1 className="text-3xl font-extrabold sm:text-5xl">
+        Сторінку не знайдено
+      </h1>
       <p className="max-w-md text-lg text-gray-500">
         Можливо, адресу введено неправильно або сторінку видалили.
       </p>
