@@ -75,7 +75,9 @@ function CategoryPage() {
   return (
     <section className="flex flex-col items-start gap-6 px-6 py-16">
       {backLink}
-      <h1 className="text-4xl font-bold">{category.name}</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
+        {category.name}
+      </h1>
       {renderProducts()}
     </section>
   )

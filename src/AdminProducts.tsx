@@ -1,4 +1,3 @@
-import { Trash2 } from 'lucide-react'
 import { useProducts } from './hooks/useProducts'
 import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
@@ -6,6 +5,7 @@ import { useState } from 'react'
 import ProductCard from './ProductCard'
 import type { CategoryType } from './hooks/useCategories'
 import Button from './ui/Button'
+import DeleteButton from './ui/DeleteButton'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
 import { inputClassName } from './ui/inputStyles'
@@ -144,13 +144,10 @@ function AdminProducts({
               product={product}
               categoryName={categoryNames.get(product.category_id)}
             />
-            <button
+            <DeleteButton
+              label={`Видалити продукт ${product.name}`}
               onClick={() => handleDelete(product.id)}
-              aria-label={`Видалити продукт ${product.name}`}
-              className="absolute top-2 right-2 rounded-full p-1.5 text-gray-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
+            />
           </li>
         ))}
       </ul>
@@ -163,7 +160,7 @@ function AdminProducts({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mb-12 flex max-w-md flex-wrap items-start gap-3"
+        className="mb-12 flex max-w-xl flex-wrap items-start gap-3"
       >
         <FormField label="Назва товару" error={errors.name} className="w-full">
           {(field) => (
@@ -218,7 +215,12 @@ function AdminProducts({
             </select>
           )}
         </FormField>
-        <Button type="submit" size="sm" disabled={submitting} className="mt-6">
+        <Button
+          type="submit"
+          size="sm"
+          disabled={submitting}
+          className="w-full sm:mt-6 sm:w-auto"
+        >
           Додати Продукт
         </Button>
       </form>

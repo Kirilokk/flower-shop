@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
 import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
+import DeleteButton from './ui/DeleteButton'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
 import { cardGridClassName } from './ui/gridStyles'
@@ -111,13 +111,10 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
         {categories.map((category) => (
           <li key={category.id} className="group relative">
             <Category id={category.id} name={category.name} />
-            <button
+            <DeleteButton
+              label={`Видалити категорію ${category.name}`}
               onClick={() => handleDelete(category.id)}
-              aria-label={`Видалити категорію ${category.name}`}
-              className="absolute top-2 right-2 rounded-full p-1.5 text-gray-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
+            />
           </li>
         ))}
       </ul>
@@ -126,7 +123,10 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
 
   return (
     <div className="px-6 py-16">
-      <form onSubmit={handleSubmit} className="mb-12 flex max-w-md gap-3">
+      <form
+        onSubmit={handleSubmit}
+        className="mb-12 flex max-w-md flex-col gap-3 sm:flex-row"
+      >
         <FormField
           label="Назва категорії"
           error={categoryFormError}
@@ -147,7 +147,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
           disabled={submitting}
           type="submit"
           size="sm"
-          className="self-start mt-6"
+          className="sm:mt-6 sm:self-start"
         >
           Додати категорію
         </Button>

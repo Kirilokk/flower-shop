@@ -20,13 +20,13 @@ function ToastItem({ toast, dismiss }: ToastItemProps) {
   return (
     <section
       role={toast.type === 'error' ? 'alert' : 'status'}
-      className={`flex items-start justify-between gap-4 rounded-lg border-2 px-6 py-5 text-lg shadow-lg ${typeClasses[toast.type]}`}
+      className={`flex items-start justify-between gap-4 rounded-lg border-2 px-4 py-3 text-base shadow-lg sm:px-6 sm:py-5 sm:text-lg ${typeClasses[toast.type]}`}
     >
       <p>{toast.text}</p>
       <button
         onClick={() => dismiss(toast.id)}
         aria-label="Закрити"
-        className="cursor-pointer text-3xl leading-none text-gray-100 hover:text-gray-700"
+        className="cursor-pointer text-3xl leading-none text-gray-400 hover:text-gray-700"
       >
         ×
       </button>
