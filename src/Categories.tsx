@@ -1,6 +1,7 @@
 import Category from './Category'
 import { useCategories } from './hooks/useCategories'
 import Button from './ui/Button'
+import { cardGridClassName } from './ui/gridStyles'
 
 function Categories() {
   const { categories, loading, error, reload } = useCategories()
@@ -28,7 +29,7 @@ function Categories() {
 
   return (
     <section className="px-6 py-16">
-      <ul className="grid grid-cols-4 gap-6 list-none">
+      <ul className={cardGridClassName}>
         {categories.map((category) => (
           <li key={category.id}>
             <Category id={category.id} name={category.name} />

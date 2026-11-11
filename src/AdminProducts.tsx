@@ -9,6 +9,7 @@ import Button from './ui/Button'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
 import { inputClassName } from './ui/inputStyles'
+import { cardGridClassName } from './ui/gridStyles'
 
 type FormErrors = { name?: string; price?: string; category?: string }
 
@@ -136,7 +137,7 @@ function AdminProducts({
       )
 
     return (
-      <ul className="grid grid-cols-4 gap-6 list-none">
+      <ul className={cardGridClassName}>
         {products.map((product) => (
           <li key={product.id} className="group relative">
             <ProductCard

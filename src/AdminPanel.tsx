@@ -8,6 +8,7 @@ import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
+import { cardGridClassName } from './ui/gridStyles'
 
 interface AdminPanelProps {
   token: string
@@ -106,7 +107,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       return <p className="text-center text-gray-500">Категорій поки немає</p>
 
     return (
-      <ul className="grid grid-cols-4 gap-6 list-none">
+      <ul className={cardGridClassName}>
         {categories.map((category) => (
           <li key={category.id} className="group relative">
             <Category id={category.id} name={category.name} />

@@ -4,6 +4,7 @@ import { useProducts } from './hooks/useProducts'
 import NotFound from './NotFound'
 import ProductCard from './ProductCard'
 import Button from './ui/Button'
+import { cardGridClassName } from './ui/gridStyles'
 
 function CategoryPage() {
   const params = useParams<{ id: string }>()
@@ -61,7 +62,7 @@ function CategoryPage() {
       )
 
     return (
-      <ul className="grid w-full grid-cols-4 gap-6 list-none">
+      <ul className={`${cardGridClassName} w-full`}>
         {products.map((product) => (
           <li key={product.id}>
             <ProductCard product={product} />
