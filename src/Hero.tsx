@@ -2,9 +2,9 @@ import { buttonClassName } from './ui/buttonStyles'
 
 function Hero() {
   return (
-    <section className="flex items-center justify-between gap-8 px-6 py-16">
+    <section className="flex flex-col gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col items-start gap-6 max-w-lg">
-        <h1 className="text-4xl font-bold">
+        <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
           Садово-Огородній центр - найкраще насіння для вашого саду та городу!
         </h1>
         <a href="/products" className={buttonClassName()}>
@@ -14,7 +14,7 @@ function Hero() {
       <img
         src="/orchid.jpeg"
         alt="Орхідея в горщику"
-        className="w-80 h-80 object-cover rounded-xl"
+        className="aspect-square w-full max-w-xs rounded-xl object-cover md:w-80 md:shrink-0"
       />
     </section>
   )
