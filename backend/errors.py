@@ -7,6 +7,7 @@ class AppError(Exception):
     status_code: HTTPStatus
     detail: str
     code: str
+    headers: dict[str, str] | None = None
 
 
 class CategoryHasProducts(AppError):
@@ -47,3 +48,19 @@ class ProductIsNotUnique(AppError):
     status_code = HTTPStatus.CONFLICT
     code = "product_is_not_unique"
     detail = "Product with the name for this category already exists"
+
+
+class TooManyLoginAttempts(AppError):
+    """Too many failed login attempts error"""
+
+    status_code = HTTPStatus.TOO_MANY_REQUESTS
+    code = "too_many_login_attempts"
+    detail = "Too many failed login attempts, try again later"
+
+    def __init__(self, retry_after: int) -> None:
+        """
+        Args:
+            retry_after: Seconds until the client may try again (sent as Retry-After).
+        """
+        super().__init__()
+        self.headers = {"Retry-After": str(retry_after)}

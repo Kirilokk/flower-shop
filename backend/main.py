@@ -1,6 +1,4 @@
-from urllib.request import Request
-
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
@@ -36,6 +34,7 @@ def add_middlewares(application: FastAPI) -> None:
         allow_origins=["*"],
         allow_methods=["GET", "POST", "OPTIONS", "PUT", "DELETE"],
         allow_headers=["*"],
+        expose_headers=["Retry-After"],
     )
 
 
@@ -52,6 +51,7 @@ def add_exception_handlers(application: FastAPI) -> None:
         return JSONResponse(
             status_code=exc.status_code,
             content={"detail": exc.detail, "code": exc.code},
+            headers=exc.headers,
         )
 
 
