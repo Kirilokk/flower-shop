@@ -32,4 +32,5 @@ backend/.venv
 *.md
 *.MD
 .env*
+!.env.example
 .claude/
