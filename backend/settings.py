@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     debug: bool = False
     db_url: str
     jwt: JWTSettings
+    cors_origins: list[str]
 
 
 settings = Settings()
