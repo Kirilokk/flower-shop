@@ -2,19 +2,16 @@ import React, { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { useCategories } from './hooks/useCategories'
 import Category from './Category'
-import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
+import { API_URL, getErrorCode, getErrorMessage } from './api'
+import useAuthFetch from './hooks/useAuthFetch'
 import useToast from './hooks/useToast'
 import AdminProducts from './AdminProducts'
 import Button from './ui/Button'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
 
-interface AdminPanelProps {
-  token: string
-  onLogout: () => void
-}
-
-function AdminPanel({ token, onLogout }: AdminPanelProps) {
+function AdminPanel() {
+  const authFetch = useAuthFetch()
   const { categories, loading, error, reload } = useCategories()
   const { showToast } = useToast()
 
@@ -24,7 +21,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
 
   async function handleDelete(category_id: number) {
     try {
-      await authFetch(`${API_URL}/categories/${category_id}`, token, onLogout, {
+      await authFetch(`${API_URL}/categories/${category_id}`, {
         method: 'DELETE',
       })
       reload()
@@ -61,7 +58,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
     setCategoryFormError('')
 
     try {
-      await authFetch(`${API_URL}/categories`, token, onLogout, {
+      await authFetch(`${API_URL}/categories`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: trimmed }),
@@ -153,11 +150,7 @@ function AdminPanel({ token, onLogout }: AdminPanelProps) {
       </form>
       <h2 className="mt-16 mb-6 text-2xl font-bold">Категорії</h2>
       <section>{renderCategories()}</section>
-      <AdminProducts
-        categories={categories}
-        token={token}
-        onLogout={onLogout}
-      />
+      <AdminProducts categories={categories} />
     </div>
   )
 }
