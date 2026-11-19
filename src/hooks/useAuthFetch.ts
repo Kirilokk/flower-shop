@@ -2,7 +2,6 @@ import { useCallback } from 'react'
 import { authFetch } from '../api'
 import useAuth from './useAuth'
 
-
 export default function useAuthFetch() {
   const { token, logout } = useAuth()
 
