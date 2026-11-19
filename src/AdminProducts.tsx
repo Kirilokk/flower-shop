@@ -1,5 +1,6 @@
 import { useProducts } from './hooks/useProducts'
-import { API_URL, authFetch, getErrorCode, getErrorMessage } from './api'
+import { API_URL, getErrorCode, getErrorMessage } from './api'
+import useAuthFetch from './hooks/useAuthFetch'
 import useToast from './hooks/useToast'
 import { useState } from 'react'
 import ProductCard from './ProductCard'
@@ -13,15 +14,8 @@ import { cardGridClassName } from './ui/gridStyles'
 
 type FormErrors = { name?: string; price?: string; category?: string }
 
-function AdminProducts({
-  token,
-  onLogout,
-  categories,
-}: {
-  token: string
-  onLogout: () => void
-  categories: CategoryType[]
-}) {
+function AdminProducts({ categories }: { categories: CategoryType[] }) {
+  const authFetch = useAuthFetch()
   const {
     products,
     loading: productsLoading,
@@ -39,7 +33,7 @@ function AdminProducts({
 
   async function handleDelete(productId: number) {
     try {
-      await authFetch(`${API_URL}/products/${productId}`, token, onLogout, {
+      await authFetch(`${API_URL}/products/${productId}`, {
         method: 'DELETE',
       })
       reload()
@@ -85,7 +79,7 @@ function AdminProducts({
 
     setSubmitting(true)
     try {
-      await authFetch(`${API_URL}/products`, token, onLogout, {
+      await authFetch(`${API_URL}/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

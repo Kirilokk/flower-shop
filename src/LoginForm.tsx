@@ -1,10 +1,21 @@
 import { useState } from 'react'
+import { Navigate, useLocation } from 'react-router'
 import { API_URL } from './api'
+import useAuth from './hooks/useAuth'
 import Button from './ui/Button'
 import FormField from './ui/FormField'
 import Input from './ui/Input'
 
-function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
+function tooManyAttemptsMessage(res: Response): string {
+  const seconds = Number(res.headers.get('Retry-After'))
+  if (!seconds) return 'Забагато спроб. Спробуйте пізніше'
+
+  return `Забагато спроб. Спробуйте через ${Math.ceil(seconds / 60)} хв`
+}
+
+function LoginForm() {
+  const { token, login } = useAuth()
+  const location = useLocation()
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -24,22 +35,26 @@ function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
       })
 
       if (!res.ok) {
-        setError(
-          res.status === 401
-            ? 'Невірний пароль'
-            : 'Не вдалося увійти. Спробуйте пізніше',
-        )
+        if (res.status === 401) setError('Невірний пароль')
+        else if (res.status === 429) setError(tooManyAttemptsMessage(res))
+        else setError('Не вдалося увійти. Спробуйте пізніше')
         return
       }
 
       const data = await res.json()
-      localStorage.setItem('token', data.access_token)
-      onLoginSuccess()
+      login(data.access_token)
     } catch {
       setError('Немає зʼєднання з сервером')
     } finally {
       setSubmitting(false)
     }
+  }
+
+  // Уже залогінений (в т.ч. щойно після login) → туди, куди йшов користувач
+  if (token) {
+    const from = (location.state as { from?: { pathname: string } } | null)
+      ?.from?.pathname
+    return <Navigate to={from ?? '/admin'} replace />
   }
 
   return (

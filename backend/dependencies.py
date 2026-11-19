@@ -16,6 +16,7 @@ def get_current_admin(
             jwt=token.credentials,
             key=settings.jwt.secret_key,
             algorithms=[settings.jwt.algorithm],
+            options={"require": ["exp", "sub"]},
         )
     except jwt.InvalidTokenError as err:
         raise HTTPException(
