@@ -58,7 +58,9 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-6">
+    <main className="flex min-h-screen items-center justify-center px-6">
+      <title>Вхід для адміна</title>
+      <meta name="robots" content="noindex" />
       <form
         onSubmit={handleSubmit}
         className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-gray-200 p-8"
@@ -79,7 +81,7 @@ function LoginForm() {
           {submitting ? 'Входимо...' : 'Увійти'}
         </Button>
       </form>
-    </div>
+    </main>
   )
 }
 

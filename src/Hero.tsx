@@ -12,7 +12,10 @@ function Hero() {
         </a>
       </div>
       <img
-        src="/orchid.jpeg"
+        src="/orchid.webp"
+        width={320}
+        height={320}
+        fetchPriority="high"
         alt="Орхідея в горщику"
         className="aspect-square w-full max-w-xs rounded-xl object-cover md:w-80 md:shrink-0"
       />

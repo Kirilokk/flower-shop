@@ -5,6 +5,8 @@ import { buttonClassName } from './ui/buttonStyles'
 function NotFound() {
   return (
     <div className="flex flex-col items-center gap-6 px-6 py-12 text-center">
+      <title>Сторінку не знайдено</title>
+      <meta name="robots" content="noindex" />
       <NotFoundIllustration />
       <p className="text-sm font-semibold uppercase tracking-widest text-green-700">
         Помилка 404
