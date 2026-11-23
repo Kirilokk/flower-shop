@@ -9,7 +9,7 @@ function ProductCard({
 }) {
   return (
     <div className="rounded-xl border border-gray-200 px-6 py-8 text-center hover:border-green-600">
-      <h3 className="font-medium text-gray-800">{product.name}</h3>
+      <h2 className="font-medium text-gray-800">{product.name}</h2>
       {categoryName && (
         <p className="mt-1 text-sm text-gray-500">{categoryName}</p>
       )}

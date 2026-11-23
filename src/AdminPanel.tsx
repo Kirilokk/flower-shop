@@ -119,7 +119,9 @@ function AdminPanel() {
   }
 
   return (
-    <div className="px-6 py-16">
+    <main className="px-6 py-16">
+      <title>Адмінка</title>
+      <meta name="robots" content="noindex" />
       <form
         onSubmit={handleSubmit}
         className="mb-12 flex max-w-md flex-col gap-3 sm:flex-row"
@@ -152,7 +154,7 @@ function AdminPanel() {
       <h2 className="mt-16 mb-6 text-2xl font-bold">Категорії</h2>
       <section>{renderCategories()}</section>
       <AdminProducts categories={categories} />
-    </div>
+    </main>
   )
 }
 

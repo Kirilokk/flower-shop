@@ -18,7 +18,7 @@ function CategoryPage() {
   } = useProducts(categoryId)
 
   const backLink = (
-    <Link to="/" className="font-medium text-green-600 hover:text-green-700">
+    <Link to="/" className="font-medium text-green-700 hover:text-green-800">
       ← До каталогу
     </Link>
   )
@@ -74,6 +74,7 @@ function CategoryPage() {
 
   return (
     <section className="flex flex-col items-start gap-6 px-6 py-16">
+      <title>{`${category.name} — Садово-Огородній Центр`}</title>
       {backLink}
       <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
         {category.name}
