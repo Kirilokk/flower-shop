@@ -1,6 +1,7 @@
 import math
 import threading
 import time
+from collections.abc import Callable
 
 from errors import TooManyLoginAttempts
 
@@ -16,15 +17,27 @@ class LoginRateLimiter:
     # workers. Switch to Redis (or slowapi) once there is more than one worker.
     """
 
-    def __init__(self, max_failures: int = MAX_FAILURES, window: float = WINDOW_SECONDS) -> None:
+    def __init__(
+        self,
+        max_failures: int = MAX_FAILURES,
+        window: float = WINDOW_SECONDS,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        """
+        Args:
+            max_failures: Failures within the window after which the key is blocked.
+            window: Window length in seconds.
+            clock: Monotonic time source in seconds (injectable for tests).
+        """
         self._max_failures = max_failures
         self._window = window
+        self._clock = clock
         self._failures: dict[str, list[float]] = {}
         self._lock = threading.Lock()
 
     def _recent(self, key: str) -> list[float]:
         """Return failures inside the window, dropping stale ones (and empty keys)."""
-        threshold = time.monotonic() - self._window
+        threshold = self._clock() - self._window
         recent = [t for t in self._failures.get(key, []) if t > threshold]
         if recent:
             self._failures[key] = recent
@@ -45,13 +58,13 @@ class LoginRateLimiter:
                 # Розблокується, коли випаде невдача, що тримає кількість на межі
                 unblock_at = recent[len(recent) - self._max_failures] + self._window
                 raise TooManyLoginAttempts(
-                    retry_after=max(1, math.ceil(unblock_at - time.monotonic()))
+                    retry_after=max(1, math.ceil(unblock_at - self._clock()))
                 )
 
     def register_failure(self, key: str) -> None:
         with self._lock:
             self._recent(key)
-            self._failures.setdefault(key, []).append(time.monotonic())
+            self._failures.setdefault(key, []).append(self._clock())
 
     def reset(self, key: str) -> None:
         with self._lock:
@@ -59,38 +72,3 @@ class LoginRateLimiter:
 
 
 login_rate_limiter = LoginRateLimiter()
-
-
-if __name__ == "__main__":
-    # Self-check: python rate_limit.py
-    limiter = LoginRateLimiter(max_failures=2, window=10)
-    clock = [1000.0]
-    time.monotonic = lambda: clock[0]  # noqa: E731
-
-    limiter.check("ip")
-    limiter.register_failure("ip")
-    limiter.check("ip")
-    limiter.register_failure("ip")
-    try:
-        limiter.check("ip")
-        raise AssertionError("must be blocked after 2 failures")
-    except TooManyLoginAttempts as exc:
-        assert exc.headers == {"Retry-After": "10"}, exc.headers
-
-    clock[0] += 4
-    try:
-        limiter.check("ip")
-    except TooManyLoginAttempts as exc:
-        assert exc.headers == {"Retry-After": "6"}, exc.headers  # 4 s passed
-    clock[0] -= 4
-    limiter.check("other-ip")  # other keys are independent
-
-    clock[0] += 11  # window passed
-    limiter.check("ip")
-    assert "ip" not in limiter._failures  # stale key cleaned up
-
-    limiter.register_failure("ip")
-    limiter.register_failure("ip")
-    limiter.reset("ip")
-    limiter.check("ip")  # success resets the counter
-    print("ok")
