@@ -1,5 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from enums import EnvEnum
+
 
 class JWTSettings(BaseSettings):
     secret_key: str
@@ -22,7 +24,7 @@ class Settings(BaseSettings):
     )
 
     project_version: str = "0.1.0"
-    debug: bool = False
+    env: EnvEnum = EnvEnum.PROD
     db_url: str
     jwt: JWTSettings
     cors_origins: list[str]
