@@ -41,6 +41,7 @@ def _assert_safe_test_db(test_url: str, dev_url: str | None) -> None:
 if TEST_DB_URL:
     _assert_safe_test_db(TEST_DB_URL, _dev_db_url)
 
+os.environ["ENV"] = "dev"
 os.environ["DB_URL"] = TEST_DB_URL
 os.environ["JWT__SECRET_KEY"] = "test-secret-" + "x" * 52
 os.environ["JWT__ADMIN_PASSWORD_HASH"] = PasswordHasher().hash(ADMIN_PASSWORD)

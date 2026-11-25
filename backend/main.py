@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
 from errors import AppError
+from logging_config import setup_logging
 from routes.access import router as access_router
 from routes.categories import router as categories_router
 from routes.health import router as health_router
@@ -63,6 +64,8 @@ def get_application() -> FastAPI:
     Returns:
         Configured application instance.
     """
+    setup_logging(settings.env)
+
     application = FastAPI(title="Flower Shop API")
 
     add_middlewares(application)
