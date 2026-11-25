@@ -64,3 +64,11 @@ class TooManyLoginAttempts(AppError):
         """
         super().__init__()
         self.headers = {"Retry-After": str(retry_after)}
+
+
+class InternalError(AppError):
+    """Unexpected server error"""
+
+    status_code = HTTPStatus.INTERNAL_SERVER_ERROR
+    code = "internal_error"
+    detail = "Internal server error"

@@ -2,7 +2,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
+from error_handling import catch_unhandled_errors, error_response
 from errors import AppError
+from logging_config import setup_logging
+from request_logging import REQUEST_ID_HEADER, log_requests
 from routes.access import router as access_router
 from routes.categories import router as categories_router
 from routes.health import router as health_router
@@ -30,13 +33,17 @@ def add_middlewares(application: FastAPI) -> None:
     Args:
         application: FastApi instance.
     """
+    # The first one added is the innermost: error responses still pass through CORS and logging
+    application.middleware("http")(catch_unhandled_errors)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "OPTIONS", "PUT", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
-        expose_headers=["Retry-After"],
+        expose_headers=["Retry-After", REQUEST_ID_HEADER],
     )
+    # Added last, so it is the outermost one and also logs CORS preflights
+    application.middleware("http")(log_requests)
 
 
 def add_exception_handlers(application: FastAPI) -> None:
@@ -49,11 +56,7 @@ def add_exception_handlers(application: FastAPI) -> None:
 
     @application.exception_handler(AppError)
     async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
-        return JSONResponse(
-            status_code=exc.status_code,
-            content={"detail": exc.detail, "code": exc.code},
-            headers=exc.headers,
-        )
+        return error_response(exc)
 
 
 def get_application() -> FastAPI:
@@ -63,6 +66,8 @@ def get_application() -> FastAPI:
     Returns:
         Configured application instance.
     """
+    setup_logging(settings.env)
+
     application = FastAPI(title="Flower Shop API")
 
     add_middlewares(application)
@@ -78,4 +83,5 @@ app = get_application()
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, port=8000)
+    # log_config=None keeps our setup: uvicorn would otherwise add its own handlers again
+    uvicorn.run(app, port=8000, log_config=None)

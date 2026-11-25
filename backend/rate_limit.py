@@ -1,3 +1,4 @@
+import logging
 import math
 import threading
 import time
@@ -7,6 +8,8 @@ from errors import TooManyLoginAttempts
 
 MAX_FAILURES = 5
 WINDOW_SECONDS = 15 * 60
+
+logger = logging.getLogger("app.auth")
 
 
 class LoginRateLimiter:
@@ -55,11 +58,11 @@ class LoginRateLimiter:
         with self._lock:
             recent = self._recent(key)
             if len(recent) >= self._max_failures:
-                # Розблокується, коли випаде невдача, що тримає кількість на межі
+                # Unblocked once the failure that keeps the count at the limit expires
                 unblock_at = recent[len(recent) - self._max_failures] + self._window
-                raise TooManyLoginAttempts(
-                    retry_after=max(1, math.ceil(unblock_at - self._clock()))
-                )
+                retry_after = max(1, math.ceil(unblock_at - self._clock()))
+                logger.warning("Blocked login from %s, retry after %ss", key, retry_after)
+                raise TooManyLoginAttempts(retry_after=retry_after)
 
     def register_failure(self, key: str) -> None:
         with self._lock:
