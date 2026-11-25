@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
+from error_handling import catch_unhandled_errors, error_response
 from errors import AppError
 from logging_config import setup_logging
 from request_logging import REQUEST_ID_HEADER, log_requests
@@ -32,6 +33,8 @@ def add_middlewares(application: FastAPI) -> None:
     Args:
         application: FastApi instance.
     """
+    # The first one added is the innermost: error responses still pass through CORS and logging
+    application.middleware("http")(catch_unhandled_errors)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -53,11 +56,7 @@ def add_exception_handlers(application: FastAPI) -> None:
 
     @application.exception_handler(AppError)
     async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
-        return JSONResponse(
-            status_code=exc.status_code,
-            content={"detail": exc.detail, "code": exc.code},
-            headers=exc.headers,
-        )
+        return error_response(exc)
 
 
 def get_application() -> FastAPI:
