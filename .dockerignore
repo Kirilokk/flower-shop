@@ -1,0 +1,16 @@
+# Build context of the frontend image (the backend has its own context in backend/)
+node_modules
+dist
+backend
+docs
+
+# Local settings and secrets
+.env*
+.git
+.idea
+.vscode
+.claude
+.husky
+
+Dockerfile
+.dockerignore
