@@ -1,0 +1,73 @@
+# Whole stack: docker compose up --build
+# Secrets come from .env next to this file (see .env.example).
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: flowershop
+      POSTGRES_USER: flowershop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      # Postgres 18 keeps its data under /var/lib/postgresql (not .../data as in older images)
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U flowershop -d flowershop']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    logging: *logging
+    # No published port: only the backend reaches the database
+
+  backend:
+    build: ./backend
+    environment:
+      ENV: prod
+      DB_URL: postgresql+psycopg://flowershop:${POSTGRES_PASSWORD}@db:5432/flowershop
+      JWT__SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env}
+      JWT__ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?set ADMIN_PASSWORD_HASH in .env}
+      # Browser talks to nginx only, so API calls are same-origin and need no CORS
+      CORS_ORIGINS: '[]'
+    # Migrate, then serve. Trusting X-Forwarded-For from any address is safe only because
+    # this port is not published: the only client that can reach it is nginx.
+    command: >
+      sh -c "alembic upgrade head
+      && exec uvicorn main:app --host 0.0.0.0 --port 8000 --forwarded-allow-ips '*'"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # The slim image has no curl
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    logging: *logging
+
+  frontend:
+    build: .
+    ports:
+      - '8080:8080'
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  db-data:

@@ -10,9 +10,13 @@ ENV UV_PROJECT_ENVIRONMENT="/usr/local/"
 WORKDIR /backend
 COPY ./pyproject.toml ./uv.lock /backend/
 
-RUN uv sync --no-default-groups
+RUN uv sync --no-default-groups --locked
 
 COPY . /backend/
+
+# Run as an unprivileged user: the app only needs to read its files
+RUN useradd --system --no-create-home app
+USER app
 
 EXPOSE 8000
 

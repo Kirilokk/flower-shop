@@ -1,6 +1,17 @@
+# Secrets: the container gets its settings from environment variables
 .env
+.env.*
+
+# Local environment and caches
 .venv
-__pycache__
+**/__pycache__
+.pytest_cache
 .ruff_cache
-.idea
+
+# Not needed to run the app
 .git
+.idea
+docs
+tests
+Dockerfile
+.dockerignore
