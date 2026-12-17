@@ -15,10 +15,10 @@ ENV VITE_API_URL=$VITE_API_URL
 
 RUN npm run build
 
-# Stage 2: serve them; this nginx image runs as a non-root user and listens on 8080
-FROM nginxinc/nginx-unprivileged:alpine
+# Stage 2: serve them over HTTPS; nginx's master process runs as root to read the private key
+FROM nginx:alpine
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 8080
+EXPOSE 80 443
