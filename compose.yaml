@@ -62,7 +62,11 @@ services:
   frontend:
     build: .
     ports:
-      - '8080:8080'
+      - '80:80'
+      - '443:443'
+    volumes:
+      # Certificates issued by certbot on the host; read-only for the container
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       backend:
         condition: service_healthy
