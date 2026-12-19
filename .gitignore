@@ -34,3 +34,6 @@ backend/.venv
 .env*
 !.env.example
 .claude/
+# Local study material (generated visualizations and their sources)
+docs/*.html
+docs/flower-request-src/
