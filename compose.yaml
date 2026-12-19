@@ -27,6 +27,7 @@ services:
     # No published port: only the backend reaches the database
 
   backend:
+    image: ghcr.io/kirilokk/flower-shop-backend:${IMAGE_TAG:-latest}
     build: ./backend
     environment:
       ENV: prod
@@ -60,6 +61,7 @@ services:
     logging: *logging
 
   frontend:
+    image: ghcr.io/kirilokk/flower-shop-frontend:${IMAGE_TAG:-latest}
     build: .
     ports:
       - '80:80'
