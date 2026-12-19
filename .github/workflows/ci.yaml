@@ -76,3 +76,20 @@ jobs:
         run: |
           docker build -t ghcr.io/kirilokk/flower-shop-frontend:${{ github.sha }} .
           docker push ghcr.io/kirilokk/flower-shop-frontend:${{ github.sha }}
+
+  deploy:
+    needs: [images]
+    runs-on: ubuntu-latest
+    concurrency: deploy # never two deploys at once
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+      - name: Deploy
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | ssh deploy@flower-shop-test.duckdns.org "${{ github.sha }}"
