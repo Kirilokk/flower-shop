@@ -10,29 +10,6 @@ class JWTSettings(BaseSettings):
     access_token_expiration_minutes: int = 30
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class Settings(BaseSettings):
     """
     Represent application environment variables.
