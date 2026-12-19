@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+  push:
+    branches: [master]
 
 jobs:
   frontend:
@@ -54,3 +56,23 @@ jobs:
         run: uv run ruff format --check
       - name: Test
         run: uv run pytest
+
+  images:
+    needs: [frontend, backend]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Backend image
+        run: |
+          docker build -t ghcr.io/kirilokk/flower-shop-backend:${{ github.sha }} ./backend
+          docker push ghcr.io/kirilokk/flower-shop-backend:${{ github.sha }}
+      - name: Frontend image
+        run: |
+          docker build -t ghcr.io/kirilokk/flower-shop-frontend:${{ github.sha }} .
+          docker push ghcr.io/kirilokk/flower-shop-frontend:${{ github.sha }}
