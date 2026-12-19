@@ -72,3 +72,11 @@ class InternalError(AppError):
     status_code = HTTPStatus.INTERNAL_SERVER_ERROR
     code = "internal_error"
     detail = "Internal server error"
+
+
+class DatabaseUnavailable(AppError):
+    """Database does not answer"""
+
+    status_code = HTTPStatus.SERVICE_UNAVAILABLE
+    code = "database_unavailable"
+    detail = "Database is unavailable"
