@@ -8,7 +8,7 @@ function Hero() {
           Садово-Огородній центр - найкраще насіння для вашого саду та городу!
         </h1>
         <a href="/products" className={buttonClassName()}>
-          Дізнатись більше
+          ЗЛАМАНО
         </a>
       </div>
       <img
