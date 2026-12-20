@@ -1,0 +1,13 @@
+name: Uptime
+
+on:
+  schedule:
+    - cron: '30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check readiness
+        run: curl --fail --silent --show-error --max-time 10 https://flower-shop-test.duckdns.org/api/health/ready
