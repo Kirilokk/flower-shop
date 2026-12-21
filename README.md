@@ -54,7 +54,7 @@ push to master ─► the same checks ─► build images ─► push to GHCR (t
 
 - Images are built once in CI and tagged with the commit SHA, so a release is identifiable and a rollback is "run the previous tag".
 - The deploy key can run only one script: `authorized_keys` pins it with `command="…/deploy.sh",restrict`, and the script validates the tag it receives. The registry token is passed over stdin and never stored on the server.
-- The `deploy` job runs only when the repository variable `DEPLOY_ENABLED` is `'true'` (it needs a server and SSH secrets), so on a fork it is skipped.
+- The `images` and `deploy` jobs run only when the repository variable `DEPLOY_ENABLED` is `'true'` (they need a registry, a server and SSH secrets), so on a fork they are skipped and the checks stay green.
 - Rollback and database backup/restore were rehearsed; a dump was restored into a scratch database and compared with the original.
 
 ## Running locally
