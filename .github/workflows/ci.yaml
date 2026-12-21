@@ -59,7 +59,8 @@ jobs:
 
   images:
     needs: [frontend, backend]
-    if: github.event_name == 'push'
+    # Publishing images only makes sense when there is a server to deploy them to
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -79,6 +80,8 @@ jobs:
 
   deploy:
     needs: [images]
+    # Runs only when the repository variable DEPLOY_ENABLED is 'true' (a server must exist)
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     concurrency: deploy # never two deploys at once
     permissions:

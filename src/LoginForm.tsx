@@ -50,7 +50,7 @@ function LoginForm() {
     }
   }
 
-  // Уже залогінений (в т.ч. щойно після login) → туди, куди йшов користувач
+  // Already logged in (including right after login): go where the user was heading
   if (token) {
     const from = (location.state as { from?: { pathname: string } } | null)
       ?.from?.pathname

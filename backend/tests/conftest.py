@@ -42,7 +42,10 @@ if TEST_DB_URL:
     _assert_safe_test_db(TEST_DB_URL, _dev_db_url)
 
 os.environ["ENV"] = "dev"
-os.environ["DB_URL"] = TEST_DB_URL
+# Without TEST_DB_URL the app still has to import; DB tests are skipped (see migrated_db)
+os.environ["DB_URL"] = (
+    TEST_DB_URL or "postgresql+psycopg://unused:unused@localhost:5432/unused_test"
+)
 os.environ["JWT__SECRET_KEY"] = "test-secret-" + "x" * 52
 os.environ["JWT__ADMIN_PASSWORD_HASH"] = PasswordHasher().hash(ADMIN_PASSWORD)
 os.environ["CORS_ORIGINS"] = '["http://localhost:5173"]'
@@ -50,7 +53,7 @@ os.environ["CORS_ORIGINS"] = '["http://localhost:5173"]'
 
 @pytest.fixture(scope="session")
 def migrated_db() -> None:
-    """Схема тестової БД через Alembic: заодно перевіряє, що міграції збігаються з моделями."""
+    """Build the test DB schema via Alembic; this also checks that migrations match the models."""
     if not TEST_DB_URL:
         pytest.skip("TEST_DB_URL is not set")
 
@@ -74,7 +77,7 @@ async def client(clean_db: None):  # noqa: ANN201
     from db import get_session
     from main import app
 
-    # Окремий рушій без пулу: з'єднання не переживають event loop тесту
+    # Separate engine without a pool: connections must not outlive the test's event loop
     engine = create_async_engine(os.environ["DB_URL"], poolclass=NullPool)
     sessions = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
@@ -105,4 +108,4 @@ def admin_headers() -> dict[str, str]:
 def reset_login_rate_limiter() -> None:
     from rate_limit import login_rate_limiter
 
-    login_rate_limiter.reset("127.0.0.1")  # адреса клієнта в ASGITransport
+    login_rate_limiter.reset("127.0.0.1")  # client address used by ASGITransport

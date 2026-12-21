@@ -17,7 +17,6 @@ logger = logging.getLogger("app.auth")
 
 @router.post("/admin/login", response_model=TokenResponse)
 def login(payload: LoginRequest, request: Request) -> TokenResponse:
-    # TODO: replace with proxy address on nginx
     client_key = request.client.host if request.client else "unknown"
     login_rate_limiter.check(client_key)
 

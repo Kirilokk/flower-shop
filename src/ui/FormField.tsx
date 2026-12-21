@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 
-// Пропси, які поле має отримати, щоб label і текст помилки були з ним пов'язані
+// Props a field must receive so that the label and the error text are linked to it
 type FieldProps = {
   id: string
   'aria-invalid': boolean
