@@ -6,6 +6,34 @@ Project is built as a learning project to cover the whole path from a React comp
 
 > **Status:** the site was deployed on a Hetzner VPS behind Nginx with Let's Encrypt, then deliberately torn down to stop the billing. The deployment code (Compose, Nginx config, deploy script, pipeline) stays in the repository as a reference.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.webp" alt="Home page with the hero banner and the category catalog" width="860">
+</p>
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/category.webp" alt="Category page with products" width="420"></td>
+    <td><img src="docs/screenshots/admin.webp" alt="Admin panel: category and product forms, product list" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center">Category page</td>
+    <td align="center">Admin panel</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/not-found.gif" alt="Custom 404 page: daisy petals fall one by one" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center">Custom 404 page</td>
+  </tr>
+</table>
+
+The screenshots were taken from a local run with demo data.
+
 ## Features
 
 **Storefront**
