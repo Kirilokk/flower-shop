@@ -2,7 +2,7 @@
 
 A full-stack storefront for a garden and seed center: a public product catalog and a small admin panel for the owner. The UI is in Ukrainian.
 
-I built it as a learning project to cover the whole path from a React component to a production deployment: API design, validation and error contracts, auth, tests, Docker, HTTPS, CI/CD, rollback and backups.
+Project is built as a learning project to cover the whole path from a React component to a production deployment: API design, validation and error contracts, auth, tests, Docker, HTTPS, CI/CD, rollback and backups.
 
 > **Status:** the site was deployed on a Hetzner VPS behind Nginx with Let's Encrypt, then deliberately torn down to stop the billing. The deployment code (Compose, Nginx config, deploy script, pipeline) stays in the repository as a reference.
 
@@ -39,13 +39,9 @@ browser ──► Nginx (TLS, static files, /api proxy) ──► FastAPI ──
 
 ## Engineering notes
 
-- **One error contract.** Business errors are `AppError` subclasses rendered as `{detail, code}`. The `code` is a stable contract that the frontend maps to messages; unexpected exceptions become a generic `500` with the traceback only in the logs.
-- **Money is stored in kopecks** (integers), never floats.
-- **Case-insensitive uniqueness** is enforced by the database (unique index on `lower(name)`), and violations are turned into `409`.
 - **Login rate limiting** (5 failures per 15 minutes per IP). Nginx overwrites `X-Forwarded-For`, so a client cannot fake its address.
 - **Request logging** with a request id (`X-Request-ID`), no query strings, bodies, passwords or tokens in logs.
 - **Health checks:** `/health` (process is alive) and `/health/ready` (database answers, otherwise `503`).
-- **Tests run against a real PostgreSQL** in CI; migrations are applied from scratch on every run, which also checks them.
 
 ## CI/CD
 
@@ -115,4 +111,4 @@ deploy/         server-side deploy script
 
 ## License
 
-[MIT](LICENSE). The photo `public/orchid.webp` is not covered by this license.
+[MIT](LICENSE)
