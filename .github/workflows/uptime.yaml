@@ -7,6 +7,8 @@ on:
 
 jobs:
   check:
+    # Runs only when the repository variable DEPLOY_ENABLED is 'true'
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check readiness

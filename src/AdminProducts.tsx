@@ -94,7 +94,7 @@ function AdminProducts({ categories }: { categories: CategoryType[] }) {
       showToast('success', 'Продукт створено!')
       reload()
     } catch (error) {
-      // Помилка про введене значення — під поле, системна — у toast
+      // Input errors go under the field, system errors go to a toast
       switch (getErrorCode(error)) {
         case 'product_is_not_unique':
           setErrors({ name: getErrorMessage(error, '') })

@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import useAuth from './hooks/useAuth'
 
-// Layout-маршрут: без токена відправляє на логін і запам'ятовує, куди йшов користувач
+// Layout route: without a token, redirects to login and remembers where the user was heading
 function RequireAuth() {
   const { token } = useAuth()
   const location = useLocation()

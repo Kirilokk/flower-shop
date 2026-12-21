@@ -30,6 +30,7 @@ backend/.venv
 *.sln
 *.sw?
 *.md
+!README.md
 *.MD
 .env*
 !.env.example

@@ -8,7 +8,7 @@ const sizes = {
 
 export type ButtonSize = keyof typeof sizes
 
-// Окремо від компонента: ці класи потрібні й для <Link>/<a>, оформлених як кнопка
+// Separate from the component: these classes are also needed for <Link>/<a> styled as a button
 export function buttonClassName(size: ButtonSize = 'md') {
   return `${base} ${sizes[size]}`
 }

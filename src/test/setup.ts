@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
-// Без globals: true Testing Library не чистить DOM сама, а моки не скидаються між тестами
+// Without globals: true, Testing Library does not clean the DOM itself and mocks are not reset between tests
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()

@@ -5,8 +5,8 @@ interface DeleteButtonProps {
   onClick: () => void
 }
 
-// Кнопка в куті картки (батько: `group relative`).
-// Курсор: з'являється при наведенні/фокусі. Дотик (hover нема): видно завжди і більша тач-ціль.
+// Button in a card corner (parent: `group relative`).
+// Pointer: appears on hover/focus. Touch (no hover): always visible, with a larger touch target.
 function DeleteButton({ label, onClick }: DeleteButtonProps) {
   return (
     <button

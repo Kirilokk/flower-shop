@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* 404: пелюстки ромашки опадають по одній і залишаються на землі */
+/* 404: daisy petals fall one by one and stay on the ground */
 @keyframes petal-fall {
   to {
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot));

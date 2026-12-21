@@ -21,7 +21,7 @@ depends_on: str | Sequence[str] | None = None
 
 def upgrade() -> None:
     """Upgrade schema."""
-    # Впаде з UniqueViolation, якщо в БД вже є "Троянди" і "троянди" — тоді спершу злити їх вручну
+    # Fails with UniqueViolation if the DB has both "Roses" and "roses": merge them first
     op.drop_constraint("uq_categories_name", "categories", type_="unique")
     op.create_index("uq_categories_name_lower", "categories", [sa.text("lower(name)")], unique=True)
 

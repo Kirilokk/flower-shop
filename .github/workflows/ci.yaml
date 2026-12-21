@@ -79,6 +79,8 @@ jobs:
 
   deploy:
     needs: [images]
+    # Runs only when the repository variable DEPLOY_ENABLED is 'true' (a server must exist)
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     concurrency: deploy # never two deploys at once
     permissions:
